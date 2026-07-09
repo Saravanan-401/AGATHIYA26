@@ -1,0 +1,149 @@
+.footer {
+  background-color: var(--dark);
+  color: var(--white);
+  padding: 80px 24px 40px 24px;
+  border-top: 4px solid var(--primary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.logoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.logoDot {
+  color: var(--secondary);
+}
+
+.tagline {
+  color: var(--gray-300);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.socialIcon:hover {
+  background-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background-color: var(--primary);
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link {
+  font-size: 0.95rem;
+  color: var(--gray-300);
+}
+
+.link:hover {
+  color: var(--primary);
+  padding-left: 4px;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.copyright {
+  color: var(--gray-400);
+  font-size: 0.9rem;
+}
+
+.bottomLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.bottomLink {
+  font-size: 0.9rem;
+  color: var(--gray-400);
+}
+
+.bottomLink:hover {
+  color: var(--white);
+}
+
+.disclaimer {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+  margin-top: 24px;
+  text-align: justify;
+}

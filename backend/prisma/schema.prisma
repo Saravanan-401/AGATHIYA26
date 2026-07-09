@@ -1,0 +1,144 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  password     String
+  phone        String   @default("")
+  registeredAt DateTime @default(now())
+}
+
+model Donation {
+  id            Int      @id @default(autoincrement())
+  payment_id    String   @unique
+  order_id      String
+  amount        Float
+  campaignTitle String
+  campaignId    String
+  email         String
+  donorName     String
+  source        String   @default("Website") // Website, QR Code, UPI, Razorpay, PayPal, Offline Entry
+  date          DateTime @default(now())
+}
+
+model Slide {
+  id         Int    @id @default(autoincrement())
+  title      String
+  text       String
+  image      String
+  campaignId String
+  btnText    String
+}
+
+model MonthlyMission {
+  id         Int    @id @default(autoincrement())
+  title      String
+  text       String
+  raised     Float
+  target     Float
+  campaignId String @unique
+  image      String
+}
+
+model Fundraiser {
+  id         Int    @id @default(autoincrement())
+  title      String
+  text       String
+  image      String
+  raised     Float
+  target     Float
+  donors     Int
+  daysLeft   Int
+  campaignId String @unique
+}
+
+model Cause {
+  id           Int    @id @default(autoincrement())
+  slug         String @unique
+  title        String
+  category     String
+  price        Float
+  unit         String
+  description  String
+  whatIsGiven  String
+  sliderImages String // JSON string of images
+  gridImages   String // JSON string of images
+}
+
+model BeneficiaryAnalytics {
+  id                 Int      @id @default(autoincrement())
+  projectsSupported  Int      @default(0)
+  beneficiariesHelped Int     @default(0)
+  familiesSupported  Int      @default(0)
+  childrenEducated   Int      @default(0)
+  patientsTreated    Int      @default(0)
+  mealsServed        Int      @default(0)
+  treesPlanted       Int      @default(0)
+  animalsRescued     Int      @default(0)
+  scholarshipsGiven  Int      @default(0)
+  womenEmpowered     Int      @default(0)
+  updatedAt          DateTime @updatedAt
+}
+
+model FinancialDashboard {
+  id                  Int      @id @default(autoincrement())
+  fundsCollected      Float    @default(0)
+  platformFee         Float    @default(0)
+  gatewayCharges      Float    @default(0)
+  refunds             Float    @default(0)
+  pendingSettlements  Float    @default(0)
+  completedSettlements Float   @default(0)
+  withdrawals         Float    @default(0)
+  netAmount           Float    @default(0)
+  taxReceipts         Int      @default(0)
+  receipts80G         Int      @default(0)
+  receiptsCSR         Int      @default(0)
+  updatedAt           DateTime @updatedAt
+}
+
+model TrafficAnalytics {
+  id                Int      @id @default(autoincrement())
+  visitorsToday     Int      @default(0)
+  uniqueVisitors    Int      @default(0)
+  returningVisitors Int      @default(0)
+  bounceRate        Float    @default(0.0)
+  sessionDuration   Float    @default(0.0) // Average duration in seconds
+  organic           Int      @default(0)
+  googleAds         Int      @default(0)
+  facebook          Int      @default(0)
+  instagram         Int      @default(0)
+  whatsapp          Int      @default(0)
+  linkedin          Int      @default(0)
+  direct            Int      @default(0)
+  email             Int      @default(0)
+  updatedAt         DateTime @updatedAt
+}
+
+model VolunteerDashboard {
+  id              Int      @id @default(autoincrement())
+  activeVolunteers Int     @default(0)
+  newVolunteers   Int      @default(0)
+  volunteerHours  Float    @default(0)
+  eventsCompleted Int      @default(0)
+  tasksPending    Int      @default(0)
+  volunteerRating Float    @default(5.0)
+  updatedAt       DateTime @updatedAt
+}
+
+model Volunteer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  phone     String
+  skills    String
+  joinedAt  DateTime @default(now())
+}

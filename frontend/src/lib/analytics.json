@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "name": "Lucifer",
+      "email": "saravanan@example.com",
+      "phone": "+91 98765 43210",
+      "registeredAt": "2026-06-30T12:00:00.000Z"
+    }
+  ],
+  "donations": [
+    {
+      "payment_id": "pay_mock_12345",
+      "order_id": "order_mock_12345",
+      "amount": 1500,
+      "campaignTitle": "Support Slum Community Kitchens",
+      "campaignId": "food_kitchen_02",
+      "email": "saravanan@example.com",
+      "donorName": "Lucifer",
+      "date": "2026-06-30T12:30:00.000Z"
+    },
+    {
+      "payment_id": "pay_mock_s8epa0hg1d",
+      "order_id": "order_mock_abavrsbbouo",
+      "amount": 1000,
+      "campaignTitle": "School Mid-Day Meals",
+      "campaignId": "monthly_school_lunch",
+      "email": "luciferking0713@gmail.com",
+      "donorName": "saravanan",
+      "date": "2026-07-01T07:04:48.567Z"
+    }
+  ]
+}

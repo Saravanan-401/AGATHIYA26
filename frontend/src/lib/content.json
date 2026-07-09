@@ -1,0 +1,84 @@
+{
+  "slides": [
+    {
+      "title": "Feed a Hungry Child Today",
+      "text": "Over 1.4 million children in India sleep hungry every night. Your small support can provide them with nutritious mid-day meals at school.",
+      "image": "/FD1.jpg",
+      "campaignId": "food_children_01",
+      "btnText": "Share a Meal"
+    },
+    {
+      "title": "Support Slum Community Kitchens",
+      "text": "Help us run community kitchens that serve hot, wholesome meals to homeless families and daily wage earners.",
+      "image": "/FD2.jpg",
+      "campaignId": "food_kitchen_02",
+      "btnText": "Feed the Hungry"
+    },
+    {
+      "title": "Provide Dry Grocery Kits to Elderly Widows",
+      "text": "Support abandoned senior citizens by funding monthly ration kits containing rice, wheat, oil, and lentils.",
+      "image": "/FD3.jpg",
+      "campaignId": "food_elders_03",
+      "btnText": "Sponsor a Ration Kit"
+    }
+  ],
+  "monthlyMissions": [
+    {
+      "title": "School Mid-Day Meals",
+      "text": "Fund freshly cooked lunches for children in rural primary schools to increase enrollment and health.",
+      "raised": 780000,
+      "target": 1000000,
+      "campaignId": "monthly_school_lunch",
+      "image": "/FD1.jpg"
+    },
+    {
+      "title": "Slum Feeding Missions",
+      "text": "Sponsor warm dinner boxes distributed by volunteers in high-density urban slums.",
+      "raised": 420000,
+      "target": 500000,
+      "campaignId": "monthly_slum_feed",
+      "image": "/FD2.jpg"
+    },
+    {
+      "title": "Malnutrition Recovery Care",
+      "text": "Provide high-protein formulas and therapeutic nutritional kits to babies suffering from severe wasting.",
+      "raised": 920000,
+      "target": 1200000,
+      "campaignId": "monthly_malnutrition",
+      "image": "/FD3.jpg"
+    }
+  ],
+  "fundraisers": [
+    {
+      "title": "Feed 500 Homeless Families in Delhi Slums for 6 Months",
+      "text": "Our team is launching a daily food van to serve hot meals. We need dry ingredients and cooking fuels to run this program.",
+      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=600&auto=format&fit=crop",
+      "raised": 680000,
+      "target": 1500000,
+      "donors": 324,
+      "daysLeft": 12,
+      "campaignId": "fund_delhi_slum_feed"
+    },
+    {
+      "title": "Emergency Food Relief for Flood-Hit Families in Assam",
+      "text": "Recent heavy floods have stranded thousands. Help us deliver ready-to-eat food packets containing biscuits, dates, and clean water.",
+      "image": "https://images.unsplash.com/photo-1489659639091-8b687bc4386e?q=80&w=600&auto=format&fit=crop",
+      "raised": 450000,
+      "target": 800000,
+      "donors": 198,
+      "daysLeft": 8,
+      "campaignId": "fund_assam_flood"
+    },
+    {
+      "title": "Feed Stranded Stray Cows in Vrindavan Animal Shelters",
+      "text": "Over 300 abandoned cows inside shelter houses have run out of grass and dry straw. Sponsor green fodder loads to keep them fed.",
+      "image": "https://images.unsplash.com/photo-1570051008600-b34bac46e93b?q=80&w=600&auto=format&fit=crop",
+      "raised": 180000,
+      "target": 300000,
+      "donors": 89,
+      "daysLeft": 15,
+      "campaignId": "fund_vrindavan_cows"
+    }
+  ],
+  "causes": []
+}
