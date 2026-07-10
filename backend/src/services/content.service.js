@@ -34,13 +34,17 @@ async function getFullContent() {
   });
 
   const blogPosts = await prisma.blogPost.findMany();
+  const faqs = await prisma.fAQ.findMany();
+  const partners = await prisma.partner.findMany();
 
   return {
     slides,
     monthlyMissions,
     fundraisers,
     causes,
-    blogPosts
+    blogPosts,
+    faqs,
+    partners
   };
 }
 
@@ -132,6 +136,32 @@ async function updateFullContent(data) {
           campaignId: post.campaignId,
           campaignTitle: post.campaignTitle,
           content: post.content
+        }
+      });
+    }
+  }
+
+  // Update FAQs if provided
+  if (data.faqs) {
+    await prisma.fAQ.deleteMany();
+    for (const faq of data.faqs) {
+      await prisma.fAQ.create({
+        data: {
+          question: faq.question,
+          answer: faq.answer
+        }
+      });
+    }
+  }
+
+  // Update partners if provided
+  if (data.partners) {
+    await prisma.partner.deleteMany();
+    for (const partner of data.partners) {
+      await prisma.partner.create({
+        data: {
+          name: partner.name,
+          image: partner.image
         }
       });
     }

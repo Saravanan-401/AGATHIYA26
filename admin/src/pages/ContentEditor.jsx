@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, LayoutGrid, Sliders, Heart, Users, BookOpen } from 'lucide-react';
 import Button from '../components/atoms/Button';
-
-// Molecules
 import SlideCard from '../components/molecules/SlideCard';
 import MissionCard from '../components/molecules/MissionCard';
 import FundraiserCard from '../components/molecules/FundraiserCard';
 import CauseCard from '../components/molecules/CauseCard';
 import BlogCard from '../components/molecules/BlogCard';
+import FaqCard from '../components/molecules/FaqCard';
+import PartnerCard from '../components/molecules/PartnerCard';
+import { Plus, LayoutGrid, Sliders, Heart, Users, BookOpen, HelpCircle, Building } from 'lucide-react';
 
 export default function ContentEditor({
   siteData,
@@ -27,6 +27,12 @@ export default function ContentEditor({
   deleteMission,
   addNewFundraiser,
   deleteFundraiser,
+  updateFaqField,
+  addNewFaq,
+  deleteFaq,
+  updatePartnerField,
+  addNewPartner,
+  deletePartner,
   onUpdateCauseImageAt,
   onAddCauseImage,
   onRemoveCauseImage,
@@ -103,6 +109,12 @@ export default function ContentEditor({
         </button>
         <button style={getSubTabStyle('blogs')} onClick={() => setSubTab('blogs')}>
           <BookOpen size={16} /> Blog Posts
+        </button>
+        <button style={getSubTabStyle('faqs')} onClick={() => setSubTab('faqs')}>
+          <HelpCircle size={16} /> FAQ Manager
+        </button>
+        <button style={getSubTabStyle('partners')} onClick={() => setSubTab('partners')}>
+          <Building size={16} /> NGO Partners
         </button>
       </div>
 
@@ -266,6 +278,53 @@ export default function ContentEditor({
                 />
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* 6. Frequently Asked Questions Section */}
+      {subTab === 'faqs' && (
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--dark)', margin: 0 }}>Frequently Asked Questions (FAQ)</h3>
+            <Button variant="primary" onClick={addNewFaq}>
+              <Plus size={16} /> Add New FAQ Item
+            </Button>
+          </div>
+          <div className="cms-grid">
+            {(siteData.faqs || []).map((faq, idx) => (
+              <FaqCard
+                key={idx}
+                faq={faq}
+                idx={idx}
+                onUpdateField={updateFaqField}
+                onDelete={deleteFaq}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 7. NGO Partners Section */}
+      {subTab === 'partners' && (
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--dark)', margin: 0 }}>NGO Partners Logos Directory</h3>
+            <Button variant="primary" onClick={addNewPartner}>
+              <Plus size={16} /> Add New NGO Partner
+            </Button>
+          </div>
+          <div className="cms-grid">
+            {(siteData.partners || []).map((partner, idx) => (
+              <PartnerCard
+                key={idx}
+                partner={partner}
+                idx={idx}
+                onUpdateField={updatePartnerField}
+                onDelete={deletePartner}
+                onImageUpload={handleImageUpload}
+              />
+            ))}
           </div>
         </div>
       )}

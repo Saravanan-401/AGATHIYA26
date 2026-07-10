@@ -22,6 +22,8 @@ export function AdminProvider({ children }) {
     fundraisers: [],
     causes: [],
     blogPosts: [],
+    faqs: [],
+    partners: [],
     analytics: { users: [], donations: [] }
   });
 
@@ -80,6 +82,8 @@ export function AdminProvider({ children }) {
         fundraisers: contentData.fundraisers || [],
         causes: contentData.causes || [],
         blogPosts: contentData.blogPosts || [],
+        faqs: contentData.faqs || [],
+        partners: contentData.partners || [],
         analytics: analyticsData || { users: [], donations: [] }
       });
 

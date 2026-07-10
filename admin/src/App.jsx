@@ -243,6 +243,62 @@ function DashboardInner() {
     }
   };
 
+  // --- DYNAMIC FAQs ACTIONS ---
+  const updateFaqField = (idx, field, value) => {
+    const updated = [...siteData.faqs];
+    updated[idx][field] = value;
+    setSiteData({ ...siteData, faqs: updated });
+  };
+
+  const addNewFaq = () => {
+    const question = prompt('Enter the question for the new FAQ:');
+    if (!question) return;
+
+    const updated = [
+      ...siteData.faqs,
+      {
+        question: question,
+        answer: 'Enter the answer to this FAQ question here.'
+      }
+    ];
+    setSiteData({ ...siteData, faqs: updated });
+  };
+
+  const deleteFaq = (idx) => {
+    if (confirm(`Delete FAQ item #${idx + 1}?`)) {
+      const updated = siteData.faqs.filter((_, i) => i !== idx);
+      setSiteData({ ...siteData, faqs: updated });
+    }
+  };
+
+  // --- DYNAMIC PARTNERS ACTIONS ---
+  const updatePartnerField = (idx, field, value) => {
+    const updated = [...siteData.partners];
+    updated[idx][field] = value;
+    setSiteData({ ...siteData, partners: updated });
+  };
+
+  const addNewPartner = () => {
+    const name = prompt('Enter the name of the new NGO Partner:');
+    if (!name) return;
+
+    const updated = [
+      ...siteData.partners,
+      {
+        name: name,
+        image: 'https://placehold.co/150x80?text=' + encodeURIComponent(name)
+      }
+    ];
+    setSiteData({ ...siteData, partners: updated });
+  };
+
+  const deletePartner = (idx) => {
+    if (confirm(`Delete NGO Partner "${siteData.partners[idx].name}"?`)) {
+      const updated = siteData.partners.filter((_, i) => i !== idx);
+      setSiteData({ ...siteData, partners: updated });
+    }
+  };
+
   // --- DYNAMIC CAMPAIGNS & FUNDRAISERS ACTIONS ---
   const addNewMission = () => {
     const title = prompt('Enter the title for the new Monthly Campaign:');
@@ -389,6 +445,8 @@ function DashboardInner() {
           updateFundraiserField={updateFundraiserField}
           updateCauseField={updateCauseField}
           updateBlogField={updateBlogField}
+          updateFaqField={updateFaqField}
+          updatePartnerField={updatePartnerField}
           addNewSlide={addNewSlide}
           moveSlide={moveSlide}
           deleteSlide={deleteSlide}
@@ -400,6 +458,10 @@ function DashboardInner() {
           deleteMission={deleteMission}
           addNewFundraiser={addNewFundraiser}
           deleteFundraiser={deleteFundraiser}
+          addNewFaq={addNewFaq}
+          deleteFaq={deleteFaq}
+          addNewPartner={addNewPartner}
+          deletePartner={deletePartner}
           onUpdateCauseImageAt={updateCauseImageAt}
           onAddCauseImage={addCauseImage}
           onRemoveCauseImage={removeCauseImage}

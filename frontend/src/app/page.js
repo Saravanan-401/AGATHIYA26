@@ -38,6 +38,31 @@ export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentVersion, setCurrentVersion] = useState(null);
   const [blogPostsList, setBlogPostsList] = useState(blogs);
+  const [faqsList, setFaqsList] = useState([
+    {
+      question: 'Is my donation tax-deductible?',
+      answer: 'Yes, most donations are eligible for a 50% tax exemption under Section 80G of the Income Tax Act. A receipt with an 80G validation hash will be sent directly to your registered email address.'
+    },
+    {
+      question: 'How does Razorpay checkout function on this site?',
+      answer: 'When you click "Donate Now", we send your details to our server api to initiate a secure transaction ID with Razorpay. The Checkout SDK then opens their overlay widget where you can pay via UPI, Card, NetBanking, or Wallet.'
+    },
+    {
+      question: 'How is payment signature verified?',
+      answer: 'To prevent tampering, Razorpay returns a unique payment hash signature. Our server uses your private key to run an HMAC SHA256 hashing check on that transaction, ensuring it is authentic before marking it successful.'
+    },
+    {
+      question: 'Are there any platform fees?',
+      answer: 'We charge a 0% platform fee. 100% of your donation (excluding minor standard PG gateway charges) goes directly towards the targeted cause.'
+    }
+  ]);
+  const [partnersList, setPartnersList] = useState([
+    { name: 'GiveIndia', image: 'https://placehold.co/150x80?text=GiveIndia' },
+    { name: 'Goonj', image: 'https://placehold.co/150x80?text=Goonj' },
+    { name: 'Akshaya Patra', image: 'https://placehold.co/150x80?text=AkshayaPatra' },
+    { name: 'HelpAge India', image: 'https://placehold.co/150x80?text=HelpAgeIndia' },
+    { name: 'Cry Org', image: 'https://placehold.co/150x80?text=CryOrg' }
+  ]);
   const [slides, setSlides] = useState([
     {
       title: 'Feed Sick & Abandoned Stray Cows',
@@ -90,6 +115,8 @@ export default function HomePage() {
           if (data.monthlyMissions && data.monthlyMissions.length > 0) setMonthlyMissions(data.monthlyMissions);
           if (data.fundraisers && data.fundraisers.length > 0) setFundraisers(data.fundraisers);
           if (data.blogPosts && data.blogPosts.length > 0) setBlogPostsList(data.blogPosts);
+          if (data.faqs && data.faqs.length > 0) setFaqsList(data.faqs);
+          if (data.partners && data.partners.length > 0) setPartnersList(data.partners);
           setIsLoading(false);
         }
       } catch (err) {
@@ -116,7 +143,9 @@ export default function HomePage() {
           if (contentData.monthlyMissions && contentData.monthlyMissions.length > 0) setMonthlyMissions(contentData.monthlyMissions);
           if (contentData.fundraisers && contentData.fundraisers.length > 0) setFundraisers(contentData.fundraisers);
           if (contentData.blogPosts && contentData.blogPosts.length > 0) setBlogPostsList(contentData.blogPosts);
-          setCurrentVersion(data.version);
+          if (contentData.faqs && contentData.faqs.length > 0) setFaqsList(contentData.faqs);
+          if (contentData.partners && contentData.partners.length > 0) setPartnersList(contentData.partners);
+          setCurrentVersion(contentData.version || data.version);
         }
       } catch (err) {
         console.warn('Content sync polling failed:', err);
@@ -239,14 +268,19 @@ export default function HomePage() {
           </h2>
           <div className="partnersSection">
             <div className="partnersWrapper">
-              {Array(3).fill([
-                'GiveIndia',
-                'Goonj',
-                'Akshaya Patra',
-                'HelpAge India',
-                'Cry Org'
-              ]).flat().map((partner, idx) => (
-                <div key={idx} className="partnerLogo">{partner}</div>
+              {Array(3).fill(partnersList).flat().map((partner, idx) => (
+                <div key={idx} className="partnerLogo">
+                  <img 
+                    src={partner.image} 
+                    alt={partner.name} 
+                    style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain' }}
+                    onError={e => {
+                      e.target.style.display = 'none';
+                      const parent = e.target.parentElement;
+                      if (parent) parent.innerText = partner.name;
+                    }}
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -348,6 +382,7 @@ export default function HomePage() {
 
       {/* 7. FAQ Accordion Organism */}
       <FaqAccordion 
+        faqs={faqsList}
         openFaq={openFaq} 
         toggleFaq={toggleFaq} 
       />

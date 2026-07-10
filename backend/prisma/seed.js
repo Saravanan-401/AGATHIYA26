@@ -298,6 +298,55 @@ async function main() {
     });
   }
 
+  // 5.6 Seed default FAQs
+  await prisma.fAQ.deleteMany();
+  const defaultFaqs = [
+    {
+      question: 'Is my donation tax-deductible?',
+      answer: 'Yes, most donations are eligible for a 50% tax exemption under Section 80G of the Income Tax Act. A receipt with an 80G validation hash will be sent directly to your registered email address.'
+    },
+    {
+      question: 'How does Razorpay checkout function on this site?',
+      answer: 'When you click "Donate Now", we send your details to our server api to initiate a secure transaction ID with Razorpay. The Checkout SDK then opens their overlay widget where you can pay via UPI, Card, NetBanking, or Wallet.'
+    },
+    {
+      question: 'How is payment signature verified?',
+      answer: 'To prevent tampering, Razorpay returns a unique payment hash signature. Our server uses your private key to run an HMAC SHA256 hashing check on that transaction, ensuring it is authentic before marking it successful.'
+    },
+    {
+      question: 'Are there any platform fees?',
+      answer: 'We charge a 0% platform fee. 100% of your donation (excluding minor standard PG gateway charges) goes directly towards the targeted cause.'
+    }
+  ];
+
+  for (const faq of defaultFaqs) {
+    await prisma.fAQ.create({
+      data: {
+        question: faq.question,
+        answer: faq.answer
+      }
+    });
+  }
+
+  // 5.7 Seed default partners
+  await prisma.partner.deleteMany();
+  const defaultPartners = [
+    { name: 'GiveIndia', image: 'https://placehold.co/150x80?text=GiveIndia' },
+    { name: 'Goonj', image: 'https://placehold.co/150x80?text=Goonj' },
+    { name: 'Akshaya Patra', image: 'https://placehold.co/150x80?text=AkshayaPatra' },
+    { name: 'HelpAge India', image: 'https://placehold.co/150x80?text=HelpAgeIndia' },
+    { name: 'Cry Org', image: 'https://placehold.co/150x80?text=CryOrg' }
+  ];
+
+  for (const partner of defaultPartners) {
+    await prisma.partner.create({
+      data: {
+        name: partner.name,
+        image: partner.image
+      }
+    });
+  }
+
   console.log('Database successfully seeded with PostgreSQL analytics dashboards data!');
 }
 

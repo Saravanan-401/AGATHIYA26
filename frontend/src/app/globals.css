@@ -517,18 +517,24 @@ main {
 }
 
 .partnerLogo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--gray-400);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  background-color: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 80px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   transition: var(--transition);
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .partnerLogo:hover {
-  color: var(--primary);
-  transform: scale(1.05);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary);
 }
 
 /* Blog Section styling */

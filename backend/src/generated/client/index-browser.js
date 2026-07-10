@@ -270,6 +270,18 @@ exports.Prisma.BlogPostScalarFieldEnum = {
   content: 'content'
 };
 
+exports.Prisma.FAQScalarFieldEnum = {
+  id: 'id',
+  question: 'question',
+  answer: 'answer'
+};
+
+exports.Prisma.PartnerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  image: 'image'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -293,7 +305,9 @@ exports.Prisma.ModelName = {
   TrafficAnalytics: 'TrafficAnalytics',
   VolunteerDashboard: 'VolunteerDashboard',
   Volunteer: 'Volunteer',
-  BlogPost: 'BlogPost'
+  BlogPost: 'BlogPost',
+  FAQ: 'FAQ',
+  Partner: 'Partner'
 };
 
 /**
