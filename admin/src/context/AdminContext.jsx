@@ -135,7 +135,10 @@ export function AdminProvider({ children }) {
         slides: siteData.slides,
         monthlyMissions: siteData.monthlyMissions,
         fundraisers: siteData.fundraisers,
-        causes: siteData.causes
+        causes: siteData.causes,
+        blogPosts: siteData.blogPosts,
+        faqs: siteData.faqs,
+        partners: siteData.partners
       });
 
       if (result.success) {
