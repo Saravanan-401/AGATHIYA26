@@ -18,7 +18,17 @@ async function updateContent(req, res, next) {
   }
 }
 
+async function getContentVersion(req, res, next) {
+  try {
+    const version = contentService.getContentVersion();
+    res.json({ version });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   getContent,
-  updateContent
+  updateContent,
+  getContentVersion
 };

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import "./globals.css";
-import Navbar from "@/components/layout/navbar";
-import Footer from "@/components/layout/footer";
+import Navbar from "@/components/organisms/Navbar";
+import Footer from "@/components/organisms/Footer";
 import { AuthProvider } from "@/context/AuthContext";
-import TrafficTracker from "@/components/analytics/TrafficTracker";
+import TrafficTracker from "@/components/molecules/TrafficTracker";
 
 export const metadata = {
   title: "Agathiya Foundation | Replicating Give.do Online Donation Platform",

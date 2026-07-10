@@ -1,5 +1,11 @@
 const prisma = require('../config/db');
 
+let contentVersion = Date.now();
+
+function getContentVersion() {
+  return contentVersion;
+}
+
 async function getFullContent() {
   const slides = await prisma.slide.findMany();
   const monthlyMissions = await prisma.monthlyMission.findMany();
@@ -27,11 +33,14 @@ async function getFullContent() {
     };
   });
 
+  const blogPosts = await prisma.blogPost.findMany();
+
   return {
     slides,
     monthlyMissions,
     fundraisers,
-    causes
+    causes,
+    blogPosts
   };
 }
 
@@ -108,10 +117,32 @@ async function updateFullContent(data) {
     }
   }
 
+  // Update blog posts if provided
+  if (data.blogPosts) {
+    await prisma.blogPost.deleteMany();
+    for (const post of data.blogPosts) {
+      await prisma.blogPost.create({
+        data: {
+          slug: post.slug,
+          title: post.title,
+          date: post.date,
+          author: post.author,
+          image: post.image,
+          excerpt: post.excerpt,
+          campaignId: post.campaignId,
+          campaignTitle: post.campaignTitle,
+          content: post.content
+        }
+      });
+    }
+  }
+
+  contentVersion = Date.now();
   return { success: true };
 }
 
 module.exports = {
   getFullContent,
-  updateFullContent
+  updateFullContent,
+  getContentVersion
 };

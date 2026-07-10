@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Heart, MapPin, Award, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
+import { beneficiaryApi } from '@/services/beneficiaryApi';
 import styles from './page.module.css';
 
 export default function ImpactPage() {
@@ -22,8 +23,7 @@ export default function ImpactPage() {
   });
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/beneficiary')
-      .then(res => res.json())
+    beneficiaryApi.fetchStats()
       .then(data => {
         if (data) setDbStats(data);
       })

@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Search, Heart, ChevronRight } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
 import { causes as defaultCauses } from '@/lib/causes-data';
+import { contentApi } from '@/services/contentApi';
 import styles from './page.module.css';
 
 export default function CausesIndexPage() {
@@ -14,15 +15,12 @@ export default function CausesIndexPage() {
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:5000/api/content')
-      .then(res => res.json())
+    contentApi.fetchContent()
       .then(data => {
         if (!active) return;
-        if (data.causes && data.causes.length > 0) {
-          setCauses(data.causes);
-        }
+        if (data.causes && data.causes.length > 0) setCauses(data.causes);
       })
-      .catch(err => console.warn('Using local static causes config:', err));
+      .catch(err => console.warn('Using local fallback causes:', err));
     return () => { active = false; };
   }, []);
 

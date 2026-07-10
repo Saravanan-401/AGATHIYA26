@@ -111,58 +111,49 @@ async function main() {
     await prisma.fundraiser.create({ data: fund });
   }
 
-  // 5. Add a few core causes
-  const defaultCauses = [
-    {
-      slug: 'homeless',
-      title: 'Feed a Homeless Person',
-      category: 'Food',
-      price: 30,
-      unit: 'Person',
-      description: 'Provide a hot, freshly prepared nutritious meal to homeless individuals living on the streets. Our food vans distribute meals daily.',
-      whatIsGiven: 'A nutritious meal with rice, vegetables, lentils, and clean drinking water, designed to meet basic daily dietary needs.',
-      sliderImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1593113630400-ea4288922497?q=80&w=800&auto=format&fit=crop',
-        '/FD1.jpg'
-      ]),
-      gridImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=400&auto=format&fit=crop'
-      ])
-    },
-    {
-      slug: 'share-water',
-      title: 'Fight Thirst: Share Water',
-      category: 'Food',
-      price: 10,
-      unit: 'Person',
-      description: 'During peak summer heat, help us distribute clean drinking water pouches and butter-milk packs to thirsty laborers and daily wage earners.',
-      whatIsGiven: '1 Liter of clean bottled drinking water or cooled butter-milk pouches distributed at roadside hubs.',
-      sliderImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1548858881-ca4a0b271a2e?q=80&w=800&auto=format&fit=crop'
-      ]),
-      gridImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=400&auto=format&fit=crop'
-      ])
-    },
-    {
-      slug: 'chicken-biryani',
-      title: 'Chicken Biryani',
-      category: 'Food',
-      price: 120,
-      unit: 'Person',
-      description: 'Sponsor a premium chicken biryani feast for street children and destitute families to bring joy on special occasions.',
-      whatIsGiven: '600-750g of premium chicken biryani with 1 piece of chicken, 1 boiled egg, kesari sweet, raita, and brinjal gravy.',
-      sliderImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop'
-      ]),
-      gridImages: JSON.stringify([
-        'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=400&auto=format&fit=crop'
-      ])
-    }
-  ];
+  // 5. Add causes dynamically from frontend lib causes-data.js
+  const fs = require('fs');
+  const path = require('path');
+  let defaultCauses = [];
+  try {
+    const causesFilePath = path.join(__dirname, '../../frontend/src/lib/causes-data.js');
+    const causesFileContent = fs.readFileSync(causesFilePath, 'utf8');
+    const cjsContent = causesFileContent.replace(/export\s+const\s+causes\s*=/, 'module.exports =');
+    const tempModule = { exports: {} };
+    const runFunc = new Function('module', 'exports', cjsContent);
+    runFunc(tempModule, tempModule.exports);
+    defaultCauses = tempModule.exports;
+  } catch (err) {
+    console.error('Failed to parse frontend causes-data.js, falling back to basic list:', err);
+    defaultCauses = [
+      {
+        slug: 'homeless',
+        title: 'Feed a Homeless Person',
+        category: 'Food',
+        price: 30,
+        unit: 'Person',
+        description: 'Provide a hot, freshly prepared nutritious meal to homeless individuals living on the streets.',
+        whatIsGiven: 'A nutritious meal with rice, vegetables, lentils, and clean drinking water.',
+        sliderImages: ['/FD1.jpg'],
+        gridImages: ['/FD1.jpg']
+      }
+    ];
+  }
 
   for (const cause of defaultCauses) {
-    await prisma.cause.create({ data: cause });
+    await prisma.cause.create({
+      data: {
+        slug: cause.slug,
+        title: cause.title,
+        category: cause.category,
+        price: Number(cause.price),
+        unit: cause.unit,
+        description: cause.description,
+        whatIsGiven: cause.whatIsGiven,
+        sliderImages: Array.isArray(cause.sliderImages) ? JSON.stringify(cause.sliderImages) : JSON.stringify([cause.sliderImages]),
+        gridImages: Array.isArray(cause.gridImages) ? JSON.stringify(cause.gridImages) : JSON.stringify([cause.gridImages])
+      }
+    });
   }
 
   // 6. Add default test user
@@ -262,6 +253,50 @@ async function main() {
       volunteerRating: 4.9
     }
   });
+
+  // 5.5 Seed default blogs dynamically from frontend lib blogs.js
+  await prisma.blogPost.deleteMany();
+  let defaultBlogs = [];
+  try {
+    const blogsFilePath = path.join(__dirname, '../../frontend/src/lib/blogs.js');
+    const blogsFileContent = fs.readFileSync(blogsFilePath, 'utf8');
+    const cjsContent = blogsFileContent.replace(/export\s+const\s+blogs\s*=/, 'module.exports =');
+    const tempModule = { exports: {} };
+    const runFunc = new Function('module', 'exports', cjsContent);
+    runFunc(tempModule, tempModule.exports);
+    defaultBlogs = tempModule.exports;
+  } catch (err) {
+    console.error('Failed to parse frontend blogs.js, falling back to basic list:', err);
+    defaultBlogs = [
+      {
+        slug: 'fight-starvation-feed-the-hungry',
+        title: 'Fight starvation with Mission: Feed the Hungry',
+        date: '7 June 2024',
+        author: 'Team Agathiya',
+        image: 'https://images.unsplash.com/photo-1593113630400-ea4288922497?q=80&w=800&auto=format&fit=crop',
+        excerpt: 'Over 1.4 million children in India sleep hungry every night.',
+        campaignId: 'food_children_01',
+        campaignTitle: 'Feed a Hungry Child Today',
+        content: '<p>Starvation and malnutrition remain some of the most critical challenges...</p>'
+      }
+    ];
+  }
+
+  for (const post of defaultBlogs) {
+    await prisma.blogPost.create({
+      data: {
+        slug: post.slug,
+        title: post.title,
+        date: post.date,
+        author: post.author,
+        image: post.image,
+        excerpt: post.excerpt,
+        campaignId: post.campaignId,
+        campaignTitle: post.campaignTitle,
+        content: post.content
+      }
+    });
+  }
 
   console.log('Database successfully seeded with PostgreSQL analytics dashboards data!');
 }

@@ -257,6 +257,19 @@ exports.Prisma.VolunteerScalarFieldEnum = {
   joinedAt: 'joinedAt'
 };
 
+exports.Prisma.BlogPostScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  date: 'date',
+  author: 'author',
+  image: 'image',
+  excerpt: 'excerpt',
+  campaignId: 'campaignId',
+  campaignTitle: 'campaignTitle',
+  content: 'content'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -279,7 +292,8 @@ exports.Prisma.ModelName = {
   FinancialDashboard: 'FinancialDashboard',
   TrafficAnalytics: 'TrafficAnalytics',
   VolunteerDashboard: 'VolunteerDashboard',
-  Volunteer: 'Volunteer'
+  Volunteer: 'Volunteer',
+  BlogPost: 'BlogPost'
 };
 
 /**

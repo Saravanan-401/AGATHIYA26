@@ -13,7 +13,8 @@ import {
   RefreshCw,
   Clock
 } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
+import { volunteerApi } from '@/services/volunteerApi';
 import styles from './page.module.css';
 
 export default function VolunteerDashboardPage() {
@@ -32,9 +33,7 @@ export default function VolunteerDashboardPage() {
   useEffect(() => {
     let active = true;
     
-    // Fetch stats
-    fetch('http://localhost:5000/api/volunteer')
-      .then(res => res.json())
+    volunteerApi.fetchStats()
       .then(data => {
         if (!active) return;
         setStats(data);

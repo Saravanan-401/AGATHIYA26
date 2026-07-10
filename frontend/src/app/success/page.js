@@ -4,7 +4,7 @@ import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle, Heart, ArrowRight } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
 
 function SuccessContent() {
   const searchParams = useSearchParams();

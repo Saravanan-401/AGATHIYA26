@@ -1,13 +1,28 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
 import { blogs } from '@/lib/blogs';
 import styles from './page.module.css';
 
 export default function BlogIndexPage() {
+  const [blogList, setBlogList] = useState(blogs);
+
+  useEffect(() => {
+    let active = true;
+    fetch('http://localhost:5000/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (active && data.blogPosts && data.blogPosts.length > 0) {
+          setBlogList(data.blogPosts);
+        }
+      })
+      .catch(err => console.warn('Using static blogs fallback:', err));
+    return () => { active = false; };
+  }, []);
+
   return (
     <div className={styles.blogPageWrapper}>
       {/* Header section */}
@@ -32,7 +47,7 @@ export default function BlogIndexPage() {
       <section className="section" style={{ backgroundColor: 'var(--light)' }}>
         <div className="container">
           <div className={styles.grid}>
-            {blogs.map((post) => (
+            {blogList.map((post) => (
               <Link href={`/blog/${post.slug}`} key={post.slug} className={styles.cardLink}>
                 <article className={styles.card}>
                   <div className={styles.imageWrapper}>

@@ -12,9 +12,10 @@ import {
   Camera, 
   FileText 
 } from 'lucide-react';
-import Button from '@/components/ui/button';
-import CheckoutModal from '@/components/checkout/checkout-modal';
+import Button from '@/components/atoms/Button';
+import CheckoutModal from '@/components/organisms/CheckoutModal';
 import { causes as defaultCauses } from '@/lib/causes-data';
+import { contentApi } from '@/services/contentApi';
 import styles from './page.module.css';
 
 export default function CauseDetailPage({ params }) {
@@ -24,8 +25,7 @@ export default function CauseDetailPage({ params }) {
 
   useEffect(() => {
     let active = true;
-    fetch('http://localhost:5000/api/content')
-      .then(res => res.json())
+    contentApi.fetchContent()
       .then(data => {
         if (!active) return;
         if (data.causes && data.causes.length > 0) {

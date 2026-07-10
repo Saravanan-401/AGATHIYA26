@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { HeartHandshake, CheckCircle2, AlertCircle, ArrowLeft, Users, Mail, Phone, Award } from 'lucide-react';
-import Button from '@/components/ui/button';
+import Button from '@/components/atoms/Button';
+import { volunteerApi } from '@/services/volunteerApi';
 import styles from './page.module.css';
 
 export default function VolunteerRegistrationPage() {
@@ -70,14 +71,8 @@ export default function VolunteerRegistrationPage() {
       setSubmitting(true);
       setError(null);
       
-      const res = await fetch('http://localhost:5000/api/volunteer/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const data = await volunteerApi.registerVolunteer(formData);
+      if (data.success) {
         setSuccess(true);
       } else {
         throw new Error(data.error || 'Registration failed');

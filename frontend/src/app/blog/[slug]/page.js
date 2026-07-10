@@ -1,20 +1,33 @@
 'use client';
 
-import React, { use, useState } from 'react';
+import React, { use, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Calendar, User, Heart, ShieldCheck } from 'lucide-react';
-import Button from '@/components/ui/button';
-import CheckoutModal from '@/components/checkout/checkout-modal';
+import Button from '@/components/atoms/Button';
+import CheckoutModal from '@/components/organisms/CheckoutModal';
 import { blogs } from '@/lib/blogs';
 import styles from './page.module.css';
 
 export default function BlogPostPage({ params }) {
   const resolvedParams = use(params);
   const slug = resolvedParams.slug;
-  const post = blogs.find((b) => b.slug === slug);
-
+  const [post, setPost] = useState(() => blogs.find((b) => b.slug === slug));
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('http://localhost:5000/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (active && data.blogPosts && data.blogPosts.length > 0) {
+          const found = data.blogPosts.find((b) => b.slug === slug);
+          if (found) setPost(found);
+        }
+      })
+      .catch(err => console.warn('Using static blog fallback details:', err));
+    return () => { active = false; };
+  }, [slug]);
 
   if (!post) {
     return (

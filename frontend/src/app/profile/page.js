@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { Heart, Download, User, Mail, Phone, Calendar, ArrowLeft, ShieldCheck, Award } from 'lucide-react';
-import AuthModal from '@/components/layout/auth-modal';
+import AuthModal from '@/components/organisms/AuthModal';
 import styles from './page.module.css';
 
 export default function ProfilePage() {
