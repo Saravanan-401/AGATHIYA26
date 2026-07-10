@@ -17,7 +17,6 @@ import Input from './components/atoms/Input';
 import ContentEditor from './pages/ContentEditor';
 import AnalyticsOverview from './pages/AnalyticsOverview';
 import BeneficiaryHub from './pages/BeneficiaryHub';
-import FinancialDashboard from './pages/FinancialDashboard';
 import TrafficInsights from './pages/TrafficInsights';
 import VolunteerHub from './pages/VolunteerHub';
 
@@ -244,6 +243,71 @@ function DashboardInner() {
     }
   };
 
+  // --- DYNAMIC CAMPAIGNS & FUNDRAISERS ACTIONS ---
+  const addNewMission = () => {
+    const title = prompt('Enter the title for the new Monthly Campaign:');
+    if (!title) return;
+
+    const campaignId = 'mission_' + title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/(^-|-$)/g, '');
+    if (siteData.monthlyMissions.some(m => m.campaignId === campaignId)) {
+      alert('A campaign with a similar ID already exists. Please choose a unique title.');
+      return;
+    }
+
+    const updated = [
+      ...siteData.monthlyMissions,
+      {
+        title: title,
+        text: 'Enter a detailed description of the monthly campaign here.',
+        raised: 0,
+        target: 50000,
+        campaignId: campaignId,
+        image: '/FD2.jpg'
+      }
+    ];
+    setSiteData({ ...siteData, monthlyMissions: updated });
+  };
+
+  const deleteMission = (campaignId) => {
+    if (confirm(`Delete monthly campaign [ID: ${campaignId}]?`)) {
+      const updated = siteData.monthlyMissions.filter(m => m.campaignId !== campaignId);
+      setSiteData({ ...siteData, monthlyMissions: updated });
+    }
+  };
+
+  const addNewFundraiser = () => {
+    const title = prompt('Enter the title for the new Active Fundraiser:');
+    if (!title) return;
+
+    const campaignId = 'fund_' + title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/(^-|-$)/g, '');
+    if (siteData.fundraisers.some(f => f.campaignId === campaignId)) {
+      alert('A fundraiser with a similar ID already exists. Please choose a unique title.');
+      return;
+    }
+
+    const updated = [
+      ...siteData.fundraisers,
+      {
+        title: title,
+        text: 'Enter a detailed description of the active fundraiser here.',
+        raised: 0,
+        target: 100000,
+        donors: 0,
+        daysLeft: 30,
+        campaignId: campaignId,
+        image: '/FD3.jpg'
+      }
+    ];
+    setSiteData({ ...siteData, fundraisers: updated });
+  };
+
+  const deleteFundraiser = (campaignId) => {
+    if (confirm(`Delete active fundraiser [ID: ${campaignId}]?`)) {
+      const updated = siteData.fundraisers.filter(f => f.campaignId !== campaignId);
+      setSiteData({ ...siteData, fundraisers: updated });
+    }
+  };
+
   // --- BASE64 IMAGES UPLOAD ---
   const handleImageUpload = (e, idx, type) => {
     const file = e.target.files[0];
@@ -332,6 +396,10 @@ function DashboardInner() {
           deleteCause={deleteCause}
           addNewBlog={addNewBlog}
           deleteBlog={deleteBlog}
+          addNewMission={addNewMission}
+          deleteMission={deleteMission}
+          addNewFundraiser={addNewFundraiser}
+          deleteFundraiser={deleteFundraiser}
           onUpdateCauseImageAt={updateCauseImageAt}
           onAddCauseImage={addCauseImage}
           onRemoveCauseImage={removeCauseImage}
@@ -359,10 +427,6 @@ function DashboardInner() {
         <BeneficiaryHub showToast={showToastAlert} />
       )}
 
-      {/* TAB 4: FINANCIAL DASHBOARD */}
-      {currentTab === 'financial' && (
-        <FinancialDashboard showToast={showToastAlert} />
-      )}
 
       {/* TAB 5: TRAFFIC INSIGHTS */}
       {currentTab === 'traffic' && (

@@ -16,7 +16,6 @@ export default function Sidebar({ currentTab, setCurrentTab, isConnected, connec
     { id: 'editor', label: 'Content Manager' },
     { id: 'overview', label: 'Analytics Overview' },
     { id: 'beneficiary', label: 'Beneficiary Metrics' },
-    { id: 'financial', label: 'Financial Dashboard' },
     { id: 'traffic', label: 'Traffic Insights' },
     { id: 'volunteer', label: 'Volunteer Hub' }
   ];

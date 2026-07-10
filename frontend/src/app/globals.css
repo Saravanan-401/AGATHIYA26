@@ -965,3 +965,36 @@ main {
   to { transform: rotate(360deg); }
 }
 
+/* PREMIUM RESPONSIVE CAROUSEL SLIDER CSS */
+:root {
+  --slider-card-width: 100%;
+}
+@media (min-width: 768px) {
+  :root {
+    --slider-card-width: 50%;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --slider-card-width: 33.333%;
+  }
+}
+
+.sliderViewport {
+  overflow: hidden;
+  padding: 16px 0;
+  width: 100%;
+}
+
+.sliderTrack {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.sliderCardItem {
+  flex: 0 0 var(--slider-card-width);
+  padding: 0 15px; /* Creates consistent spacing between cards */
+  box-sizing: border-box;
+}
+

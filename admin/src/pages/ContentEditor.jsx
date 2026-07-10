@@ -23,6 +23,10 @@ export default function ContentEditor({
   deleteCause,
   addNewBlog,
   deleteBlog,
+  addNewMission,
+  deleteMission,
+  addNewFundraiser,
+  deleteFundraiser,
   onUpdateCauseImageAt,
   onAddCauseImage,
   onRemoveCauseImage,
@@ -131,8 +135,11 @@ export default function ContentEditor({
       {/* 2. Monthly Campaigns Section */}
       {subTab === 'missions' && (
         <div>
-          <div style={{ marginBottom: '18px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--dark)', margin: 0 }}>Give Monthly Campaigns</h3>
+            <Button variant="primary" onClick={addNewMission}>
+              <Plus size={16} /> Add New Monthly Campaign
+            </Button>
           </div>
           <div className="cms-grid">
             {(siteData.monthlyMissions || []).map((mission, idx) => (
@@ -141,6 +148,7 @@ export default function ContentEditor({
                 mission={mission}
                 idx={idx}
                 onUpdateField={updateMissionField}
+                onDelete={deleteMission}
                 onImageUpload={handleImageUpload}
               />
             ))}
@@ -151,8 +159,11 @@ export default function ContentEditor({
       {/* 3. Active Fundraisers Section */}
       {subTab === 'fundraisers' && (
         <div>
-          <div style={{ marginBottom: '18px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--dark)', margin: 0 }}>Active Verified Fundraisers</h3>
+            <Button variant="primary" onClick={addNewFundraiser}>
+              <Plus size={16} /> Add New Active Fundraiser
+            </Button>
           </div>
           <div className="cms-grid">
             {(siteData.fundraisers || []).map((fund, idx) => (
@@ -161,6 +172,7 @@ export default function ContentEditor({
                 fund={fund}
                 idx={idx}
                 onUpdateField={updateFundraiserField}
+                onDelete={deleteFundraiser}
                 onImageUpload={handleImageUpload}
               />
             ))}
