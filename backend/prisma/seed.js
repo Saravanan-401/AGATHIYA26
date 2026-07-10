@@ -223,22 +223,22 @@ async function main() {
     }
   });
 
-  // Create default Traffic metrics
+  // Create default Traffic metrics (fresh start for real data tracking)
   await prisma.trafficAnalytics.create({
     data: {
-      visitorsToday: 1840,
-      uniqueVisitors: 1420,
-      returningVisitors: 420,
-      bounceRate: 38.6,
-      sessionDuration: 215.0, // average 3.5 minutes
-      organic: 680,
-      googleAds: 290,
-      facebook: 340,
-      instagram: 410,
-      whatsapp: 120,
-      linkedin: 85,
-      direct: 90,
-      email: 50
+      visitorsToday: 0,
+      uniqueVisitors: 0,
+      returningVisitors: 0,
+      bounceRate: 0.0,
+      sessionDuration: 0.0,
+      organic: 0,
+      googleAds: 0,
+      facebook: 0,
+      instagram: 0,
+      whatsapp: 0,
+      linkedin: 0,
+      direct: 0,
+      email: 0
     }
   });
 
