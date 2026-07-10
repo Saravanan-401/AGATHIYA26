@@ -125,6 +125,35 @@ export default function VolunteerShowcase({
                     />
                   </div>
 
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--gray-700)' }}>Skills / Interest Area *</label>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '4px' }}>
+                      {[
+                        'Animal Care & Feed Management',
+                        'Event Coordination & Volunteering',
+                        'Content Writing & Social Media',
+                        'Food Distribution Logistics',
+                        'Fundraising & Public Outreach',
+                        'IT support & Tech Assistance'
+                      ].map(skill => (
+                        <label key={skill} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', cursor: 'pointer', color: 'var(--dark-light)' }}>
+                          <input 
+                            type="checkbox" 
+                            checked={volForm.skills?.includes(skill) || false}
+                            onChange={() => {
+                              const updated = volForm.skills?.includes(skill)
+                                ? volForm.skills.filter(s => s !== skill)
+                                : [...(volForm.skills || []), skill];
+                              setVolForm({ ...volForm, skills: updated });
+                            }}
+                            style={{ cursor: 'pointer' }}
+                          />
+                          <span>{skill}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
                   <Button type="submit" variant="primary" disabled={volSubmitting} style={{ padding: '12px', marginTop: '10px', fontSize: '0.95rem' }}>
                     {volSubmitting ? 'Submitting request...' : 'Send Volunteer Request'}
                   </Button>

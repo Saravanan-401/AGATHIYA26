@@ -31,6 +31,7 @@ const beneficiaryRoutes = require('./routes/beneficiary.routes');
 const financialRoutes = require('./routes/financial.routes');
 const trafficRoutes = require('./routes/traffic.routes');
 const volunteerRoutes = require('./routes/volunteer.routes');
+const fundingRequestRoutes = require('./routes/fundingRequest.routes');
 
 // Mount routes
 app.use('/api/auth', authRoutes);
@@ -41,6 +42,7 @@ app.use('/api/beneficiary', beneficiaryRoutes);
 app.use('/api/financial', financialRoutes);
 app.use('/api/traffic', trafficRoutes);
 app.use('/api/volunteer', volunteerRoutes);
+app.use('/api/funding-request', fundingRequestRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

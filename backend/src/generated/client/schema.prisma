@@ -158,6 +158,15 @@ model Partner {
   image String
 }
 
+model FundingRequest {
+  id           Int      @id @default(autoincrement())
+  organization String
+  contactPhone String
+  email        String
+  description  String
+  createdAt    DateTime @default(now())
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")

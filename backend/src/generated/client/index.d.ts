@@ -83,6 +83,11 @@ export type FAQ = $Result.DefaultSelection<Prisma.$FAQPayload>
  * 
  */
 export type Partner = $Result.DefaultSelection<Prisma.$PartnerPayload>
+/**
+ * Model FundingRequest
+ * 
+ */
+export type FundingRequest = $Result.DefaultSelection<Prisma.$FundingRequestPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -346,6 +351,16 @@ export class PrismaClient<
     * ```
     */
   get partner(): Prisma.PartnerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.fundingRequest`: Exposes CRUD operations for the **FundingRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FundingRequests
+    * const fundingRequests = await prisma.fundingRequest.findMany()
+    * ```
+    */
+  get fundingRequest(): Prisma.FundingRequestDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -800,7 +815,8 @@ export namespace Prisma {
     Volunteer: 'Volunteer',
     BlogPost: 'BlogPost',
     FAQ: 'FAQ',
-    Partner: 'Partner'
+    Partner: 'Partner',
+    FundingRequest: 'FundingRequest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -816,7 +832,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "donation" | "slide" | "monthlyMission" | "fundraiser" | "cause" | "beneficiaryAnalytics" | "financialDashboard" | "trafficAnalytics" | "volunteerDashboard" | "volunteer" | "blogPost" | "fAQ" | "partner"
+      modelProps: "user" | "donation" | "slide" | "monthlyMission" | "fundraiser" | "cause" | "beneficiaryAnalytics" | "financialDashboard" | "trafficAnalytics" | "volunteerDashboard" | "volunteer" | "blogPost" | "fAQ" | "partner" | "fundingRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1797,6 +1813,76 @@ export namespace Prisma {
           count: {
             args: Prisma.PartnerCountArgs<ExtArgs>
             result: $Utils.Optional<PartnerCountAggregateOutputType> | number
+          }
+        }
+      }
+      FundingRequest: {
+        payload: Prisma.$FundingRequestPayload<ExtArgs>
+        fields: Prisma.FundingRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FundingRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FundingRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.FundingRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FundingRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          findMany: {
+            args: Prisma.FundingRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>[]
+          }
+          create: {
+            args: Prisma.FundingRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          createMany: {
+            args: Prisma.FundingRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FundingRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.FundingRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          update: {
+            args: Prisma.FundingRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.FundingRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FundingRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.FundingRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FundingRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.FundingRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFundingRequest>
+          }
+          groupBy: {
+            args: Prisma.FundingRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FundingRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FundingRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<FundingRequestCountAggregateOutputType> | number
           }
         }
       }
@@ -15498,6 +15584,930 @@ export namespace Prisma {
 
 
   /**
+   * Model FundingRequest
+   */
+
+  export type AggregateFundingRequest = {
+    _count: FundingRequestCountAggregateOutputType | null
+    _avg: FundingRequestAvgAggregateOutputType | null
+    _sum: FundingRequestSumAggregateOutputType | null
+    _min: FundingRequestMinAggregateOutputType | null
+    _max: FundingRequestMaxAggregateOutputType | null
+  }
+
+  export type FundingRequestAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type FundingRequestSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type FundingRequestMinAggregateOutputType = {
+    id: number | null
+    organization: string | null
+    contactPhone: string | null
+    email: string | null
+    description: string | null
+    createdAt: Date | null
+  }
+
+  export type FundingRequestMaxAggregateOutputType = {
+    id: number | null
+    organization: string | null
+    contactPhone: string | null
+    email: string | null
+    description: string | null
+    createdAt: Date | null
+  }
+
+  export type FundingRequestCountAggregateOutputType = {
+    id: number
+    organization: number
+    contactPhone: number
+    email: number
+    description: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FundingRequestAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type FundingRequestSumAggregateInputType = {
+    id?: true
+  }
+
+  export type FundingRequestMinAggregateInputType = {
+    id?: true
+    organization?: true
+    contactPhone?: true
+    email?: true
+    description?: true
+    createdAt?: true
+  }
+
+  export type FundingRequestMaxAggregateInputType = {
+    id?: true
+    organization?: true
+    contactPhone?: true
+    email?: true
+    description?: true
+    createdAt?: true
+  }
+
+  export type FundingRequestCountAggregateInputType = {
+    id?: true
+    organization?: true
+    contactPhone?: true
+    email?: true
+    description?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FundingRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FundingRequest to aggregate.
+     */
+    where?: FundingRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FundingRequests to fetch.
+     */
+    orderBy?: FundingRequestOrderByWithRelationInput | FundingRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FundingRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FundingRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FundingRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FundingRequests
+    **/
+    _count?: true | FundingRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FundingRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FundingRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FundingRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FundingRequestMaxAggregateInputType
+  }
+
+  export type GetFundingRequestAggregateType<T extends FundingRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateFundingRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFundingRequest[P]>
+      : GetScalarType<T[P], AggregateFundingRequest[P]>
+  }
+
+
+
+
+  export type FundingRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FundingRequestWhereInput
+    orderBy?: FundingRequestOrderByWithAggregationInput | FundingRequestOrderByWithAggregationInput[]
+    by: FundingRequestScalarFieldEnum[] | FundingRequestScalarFieldEnum
+    having?: FundingRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FundingRequestCountAggregateInputType | true
+    _avg?: FundingRequestAvgAggregateInputType
+    _sum?: FundingRequestSumAggregateInputType
+    _min?: FundingRequestMinAggregateInputType
+    _max?: FundingRequestMaxAggregateInputType
+  }
+
+  export type FundingRequestGroupByOutputType = {
+    id: number
+    organization: string
+    contactPhone: string
+    email: string
+    description: string
+    createdAt: Date
+    _count: FundingRequestCountAggregateOutputType | null
+    _avg: FundingRequestAvgAggregateOutputType | null
+    _sum: FundingRequestSumAggregateOutputType | null
+    _min: FundingRequestMinAggregateOutputType | null
+    _max: FundingRequestMaxAggregateOutputType | null
+  }
+
+  type GetFundingRequestGroupByPayload<T extends FundingRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FundingRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FundingRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FundingRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], FundingRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FundingRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organization?: boolean
+    contactPhone?: boolean
+    email?: boolean
+    description?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["fundingRequest"]>
+
+  export type FundingRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organization?: boolean
+    contactPhone?: boolean
+    email?: boolean
+    description?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["fundingRequest"]>
+
+  export type FundingRequestSelectScalar = {
+    id?: boolean
+    organization?: boolean
+    contactPhone?: boolean
+    email?: boolean
+    description?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $FundingRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FundingRequest"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      organization: string
+      contactPhone: string
+      email: string
+      description: string
+      createdAt: Date
+    }, ExtArgs["result"]["fundingRequest"]>
+    composites: {}
+  }
+
+  type FundingRequestGetPayload<S extends boolean | null | undefined | FundingRequestDefaultArgs> = $Result.GetResult<Prisma.$FundingRequestPayload, S>
+
+  type FundingRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<FundingRequestFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: FundingRequestCountAggregateInputType | true
+    }
+
+  export interface FundingRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FundingRequest'], meta: { name: 'FundingRequest' } }
+    /**
+     * Find zero or one FundingRequest that matches the filter.
+     * @param {FundingRequestFindUniqueArgs} args - Arguments to find a FundingRequest
+     * @example
+     * // Get one FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FundingRequestFindUniqueArgs>(args: SelectSubset<T, FundingRequestFindUniqueArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one FundingRequest that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {FundingRequestFindUniqueOrThrowArgs} args - Arguments to find a FundingRequest
+     * @example
+     * // Get one FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FundingRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, FundingRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first FundingRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestFindFirstArgs} args - Arguments to find a FundingRequest
+     * @example
+     * // Get one FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FundingRequestFindFirstArgs>(args?: SelectSubset<T, FundingRequestFindFirstArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first FundingRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestFindFirstOrThrowArgs} args - Arguments to find a FundingRequest
+     * @example
+     * // Get one FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FundingRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, FundingRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more FundingRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FundingRequests
+     * const fundingRequests = await prisma.fundingRequest.findMany()
+     * 
+     * // Get first 10 FundingRequests
+     * const fundingRequests = await prisma.fundingRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const fundingRequestWithIdOnly = await prisma.fundingRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FundingRequestFindManyArgs>(args?: SelectSubset<T, FundingRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a FundingRequest.
+     * @param {FundingRequestCreateArgs} args - Arguments to create a FundingRequest.
+     * @example
+     * // Create one FundingRequest
+     * const FundingRequest = await prisma.fundingRequest.create({
+     *   data: {
+     *     // ... data to create a FundingRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends FundingRequestCreateArgs>(args: SelectSubset<T, FundingRequestCreateArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many FundingRequests.
+     * @param {FundingRequestCreateManyArgs} args - Arguments to create many FundingRequests.
+     * @example
+     * // Create many FundingRequests
+     * const fundingRequest = await prisma.fundingRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FundingRequestCreateManyArgs>(args?: SelectSubset<T, FundingRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FundingRequests and returns the data saved in the database.
+     * @param {FundingRequestCreateManyAndReturnArgs} args - Arguments to create many FundingRequests.
+     * @example
+     * // Create many FundingRequests
+     * const fundingRequest = await prisma.fundingRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FundingRequests and only return the `id`
+     * const fundingRequestWithIdOnly = await prisma.fundingRequest.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FundingRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, FundingRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a FundingRequest.
+     * @param {FundingRequestDeleteArgs} args - Arguments to delete one FundingRequest.
+     * @example
+     * // Delete one FundingRequest
+     * const FundingRequest = await prisma.fundingRequest.delete({
+     *   where: {
+     *     // ... filter to delete one FundingRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FundingRequestDeleteArgs>(args: SelectSubset<T, FundingRequestDeleteArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one FundingRequest.
+     * @param {FundingRequestUpdateArgs} args - Arguments to update one FundingRequest.
+     * @example
+     * // Update one FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FundingRequestUpdateArgs>(args: SelectSubset<T, FundingRequestUpdateArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more FundingRequests.
+     * @param {FundingRequestDeleteManyArgs} args - Arguments to filter FundingRequests to delete.
+     * @example
+     * // Delete a few FundingRequests
+     * const { count } = await prisma.fundingRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FundingRequestDeleteManyArgs>(args?: SelectSubset<T, FundingRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FundingRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FundingRequests
+     * const fundingRequest = await prisma.fundingRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FundingRequestUpdateManyArgs>(args: SelectSubset<T, FundingRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one FundingRequest.
+     * @param {FundingRequestUpsertArgs} args - Arguments to update or create a FundingRequest.
+     * @example
+     * // Update or create a FundingRequest
+     * const fundingRequest = await prisma.fundingRequest.upsert({
+     *   create: {
+     *     // ... data to create a FundingRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FundingRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FundingRequestUpsertArgs>(args: SelectSubset<T, FundingRequestUpsertArgs<ExtArgs>>): Prisma__FundingRequestClient<$Result.GetResult<Prisma.$FundingRequestPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of FundingRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestCountArgs} args - Arguments to filter FundingRequests to count.
+     * @example
+     * // Count the number of FundingRequests
+     * const count = await prisma.fundingRequest.count({
+     *   where: {
+     *     // ... the filter for the FundingRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends FundingRequestCountArgs>(
+      args?: Subset<T, FundingRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FundingRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FundingRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FundingRequestAggregateArgs>(args: Subset<T, FundingRequestAggregateArgs>): Prisma.PrismaPromise<GetFundingRequestAggregateType<T>>
+
+    /**
+     * Group by FundingRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FundingRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FundingRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FundingRequestGroupByArgs['orderBy'] }
+        : { orderBy?: FundingRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FundingRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFundingRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FundingRequest model
+   */
+  readonly fields: FundingRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FundingRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FundingRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FundingRequest model
+   */ 
+  interface FundingRequestFieldRefs {
+    readonly id: FieldRef<"FundingRequest", 'Int'>
+    readonly organization: FieldRef<"FundingRequest", 'String'>
+    readonly contactPhone: FieldRef<"FundingRequest", 'String'>
+    readonly email: FieldRef<"FundingRequest", 'String'>
+    readonly description: FieldRef<"FundingRequest", 'String'>
+    readonly createdAt: FieldRef<"FundingRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FundingRequest findUnique
+   */
+  export type FundingRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter, which FundingRequest to fetch.
+     */
+    where: FundingRequestWhereUniqueInput
+  }
+
+  /**
+   * FundingRequest findUniqueOrThrow
+   */
+  export type FundingRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter, which FundingRequest to fetch.
+     */
+    where: FundingRequestWhereUniqueInput
+  }
+
+  /**
+   * FundingRequest findFirst
+   */
+  export type FundingRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter, which FundingRequest to fetch.
+     */
+    where?: FundingRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FundingRequests to fetch.
+     */
+    orderBy?: FundingRequestOrderByWithRelationInput | FundingRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FundingRequests.
+     */
+    cursor?: FundingRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FundingRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FundingRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FundingRequests.
+     */
+    distinct?: FundingRequestScalarFieldEnum | FundingRequestScalarFieldEnum[]
+  }
+
+  /**
+   * FundingRequest findFirstOrThrow
+   */
+  export type FundingRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter, which FundingRequest to fetch.
+     */
+    where?: FundingRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FundingRequests to fetch.
+     */
+    orderBy?: FundingRequestOrderByWithRelationInput | FundingRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FundingRequests.
+     */
+    cursor?: FundingRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FundingRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FundingRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FundingRequests.
+     */
+    distinct?: FundingRequestScalarFieldEnum | FundingRequestScalarFieldEnum[]
+  }
+
+  /**
+   * FundingRequest findMany
+   */
+  export type FundingRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter, which FundingRequests to fetch.
+     */
+    where?: FundingRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FundingRequests to fetch.
+     */
+    orderBy?: FundingRequestOrderByWithRelationInput | FundingRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FundingRequests.
+     */
+    cursor?: FundingRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FundingRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FundingRequests.
+     */
+    skip?: number
+    distinct?: FundingRequestScalarFieldEnum | FundingRequestScalarFieldEnum[]
+  }
+
+  /**
+   * FundingRequest create
+   */
+  export type FundingRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * The data needed to create a FundingRequest.
+     */
+    data: XOR<FundingRequestCreateInput, FundingRequestUncheckedCreateInput>
+  }
+
+  /**
+   * FundingRequest createMany
+   */
+  export type FundingRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FundingRequests.
+     */
+    data: FundingRequestCreateManyInput | FundingRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FundingRequest createManyAndReturn
+   */
+  export type FundingRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many FundingRequests.
+     */
+    data: FundingRequestCreateManyInput | FundingRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FundingRequest update
+   */
+  export type FundingRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * The data needed to update a FundingRequest.
+     */
+    data: XOR<FundingRequestUpdateInput, FundingRequestUncheckedUpdateInput>
+    /**
+     * Choose, which FundingRequest to update.
+     */
+    where: FundingRequestWhereUniqueInput
+  }
+
+  /**
+   * FundingRequest updateMany
+   */
+  export type FundingRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FundingRequests.
+     */
+    data: XOR<FundingRequestUpdateManyMutationInput, FundingRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which FundingRequests to update
+     */
+    where?: FundingRequestWhereInput
+  }
+
+  /**
+   * FundingRequest upsert
+   */
+  export type FundingRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * The filter to search for the FundingRequest to update in case it exists.
+     */
+    where: FundingRequestWhereUniqueInput
+    /**
+     * In case the FundingRequest found by the `where` argument doesn't exist, create a new FundingRequest with this data.
+     */
+    create: XOR<FundingRequestCreateInput, FundingRequestUncheckedCreateInput>
+    /**
+     * In case the FundingRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FundingRequestUpdateInput, FundingRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * FundingRequest delete
+   */
+  export type FundingRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+    /**
+     * Filter which FundingRequest to delete.
+     */
+    where: FundingRequestWhereUniqueInput
+  }
+
+  /**
+   * FundingRequest deleteMany
+   */
+  export type FundingRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FundingRequests to delete
+     */
+    where?: FundingRequestWhereInput
+  }
+
+  /**
+   * FundingRequest without action
+   */
+  export type FundingRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FundingRequest
+     */
+    select?: FundingRequestSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -15711,6 +16721,18 @@ export namespace Prisma {
   };
 
   export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+  export const FundingRequestScalarFieldEnum: {
+    id: 'id',
+    organization: 'organization',
+    contactPhone: 'contactPhone',
+    email: 'email',
+    description: 'description',
+    createdAt: 'createdAt'
+  };
+
+  export type FundingRequestScalarFieldEnum = (typeof FundingRequestScalarFieldEnum)[keyof typeof FundingRequestScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16787,6 +17809,65 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Partner"> | number
     name?: StringWithAggregatesFilter<"Partner"> | string
     image?: StringWithAggregatesFilter<"Partner"> | string
+  }
+
+  export type FundingRequestWhereInput = {
+    AND?: FundingRequestWhereInput | FundingRequestWhereInput[]
+    OR?: FundingRequestWhereInput[]
+    NOT?: FundingRequestWhereInput | FundingRequestWhereInput[]
+    id?: IntFilter<"FundingRequest"> | number
+    organization?: StringFilter<"FundingRequest"> | string
+    contactPhone?: StringFilter<"FundingRequest"> | string
+    email?: StringFilter<"FundingRequest"> | string
+    description?: StringFilter<"FundingRequest"> | string
+    createdAt?: DateTimeFilter<"FundingRequest"> | Date | string
+  }
+
+  export type FundingRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    organization?: SortOrder
+    contactPhone?: SortOrder
+    email?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FundingRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FundingRequestWhereInput | FundingRequestWhereInput[]
+    OR?: FundingRequestWhereInput[]
+    NOT?: FundingRequestWhereInput | FundingRequestWhereInput[]
+    organization?: StringFilter<"FundingRequest"> | string
+    contactPhone?: StringFilter<"FundingRequest"> | string
+    email?: StringFilter<"FundingRequest"> | string
+    description?: StringFilter<"FundingRequest"> | string
+    createdAt?: DateTimeFilter<"FundingRequest"> | Date | string
+  }, "id">
+
+  export type FundingRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    organization?: SortOrder
+    contactPhone?: SortOrder
+    email?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    _count?: FundingRequestCountOrderByAggregateInput
+    _avg?: FundingRequestAvgOrderByAggregateInput
+    _max?: FundingRequestMaxOrderByAggregateInput
+    _min?: FundingRequestMinOrderByAggregateInput
+    _sum?: FundingRequestSumOrderByAggregateInput
+  }
+
+  export type FundingRequestScalarWhereWithAggregatesInput = {
+    AND?: FundingRequestScalarWhereWithAggregatesInput | FundingRequestScalarWhereWithAggregatesInput[]
+    OR?: FundingRequestScalarWhereWithAggregatesInput[]
+    NOT?: FundingRequestScalarWhereWithAggregatesInput | FundingRequestScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FundingRequest"> | number
+    organization?: StringWithAggregatesFilter<"FundingRequest"> | string
+    contactPhone?: StringWithAggregatesFilter<"FundingRequest"> | string
+    email?: StringWithAggregatesFilter<"FundingRequest"> | string
+    description?: StringWithAggregatesFilter<"FundingRequest"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"FundingRequest"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -17867,6 +18948,66 @@ export namespace Prisma {
     image?: StringFieldUpdateOperationsInput | string
   }
 
+  export type FundingRequestCreateInput = {
+    organization: string
+    contactPhone: string
+    email: string
+    description: string
+    createdAt?: Date | string
+  }
+
+  export type FundingRequestUncheckedCreateInput = {
+    id?: number
+    organization: string
+    contactPhone: string
+    email: string
+    description: string
+    createdAt?: Date | string
+  }
+
+  export type FundingRequestUpdateInput = {
+    organization?: StringFieldUpdateOperationsInput | string
+    contactPhone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FundingRequestUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    organization?: StringFieldUpdateOperationsInput | string
+    contactPhone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FundingRequestCreateManyInput = {
+    id?: number
+    organization: string
+    contactPhone: string
+    email: string
+    description: string
+    createdAt?: Date | string
+  }
+
+  export type FundingRequestUpdateManyMutationInput = {
+    organization?: StringFieldUpdateOperationsInput | string
+    contactPhone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FundingRequestUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    organization?: StringFieldUpdateOperationsInput | string
+    contactPhone?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -18667,6 +19808,41 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type FundingRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    organization?: SortOrder
+    contactPhone?: SortOrder
+    email?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FundingRequestAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type FundingRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organization?: SortOrder
+    contactPhone?: SortOrder
+    email?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FundingRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    organization?: SortOrder
+    contactPhone?: SortOrder
+    email?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FundingRequestSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -18862,6 +20038,10 @@ export namespace Prisma {
      * @deprecated Use PartnerDefaultArgs instead
      */
     export type PartnerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PartnerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use FundingRequestDefaultArgs instead
+     */
+    export type FundingRequestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FundingRequestDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

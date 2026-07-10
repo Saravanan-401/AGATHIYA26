@@ -15,6 +15,7 @@ import HeroCarousel from '@/components/organisms/HeroCarousel';
 import MissionsGrid from '@/components/organisms/MissionsGrid';
 import FundraisersGrid from '@/components/organisms/FundraisersGrid';
 import VolunteerShowcase from '@/components/organisms/VolunteerShowcase';
+import FundingRequestSection from '@/components/organisms/FundingRequestSection';
 import FaqAccordion from '@/components/organisms/FaqAccordion';
 
 import { blogs } from '@/lib/blogs';
@@ -386,6 +387,10 @@ export default function HomePage() {
         openFaq={openFaq} 
         toggleFaq={toggleFaq} 
       />
+
+      {/* Funding / Assistance Request Organism */}
+      <FundingRequestSection />
+
 
       {/* 8. Donation Checkout Trigger Modal */}
       <CheckoutModal

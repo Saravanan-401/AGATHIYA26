@@ -282,6 +282,15 @@ exports.Prisma.PartnerScalarFieldEnum = {
   image: 'image'
 };
 
+exports.Prisma.FundingRequestScalarFieldEnum = {
+  id: 'id',
+  organization: 'organization',
+  contactPhone: 'contactPhone',
+  email: 'email',
+  description: 'description',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -307,7 +316,8 @@ exports.Prisma.ModelName = {
   Volunteer: 'Volunteer',
   BlogPost: 'BlogPost',
   FAQ: 'FAQ',
-  Partner: 'Partner'
+  Partner: 'Partner',
+  FundingRequest: 'FundingRequest'
 };
 
 /**

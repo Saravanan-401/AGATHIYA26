@@ -19,6 +19,7 @@ import AnalyticsOverview from './pages/AnalyticsOverview';
 import BeneficiaryHub from './pages/BeneficiaryHub';
 import TrafficInsights from './pages/TrafficInsights';
 import VolunteerHub from './pages/VolunteerHub';
+import FundingRequests from './pages/FundingRequests';
 
 function DashboardInner() {
   const {
@@ -495,9 +496,14 @@ function DashboardInner() {
         <TrafficInsights showToast={showToastAlert} />
       )}
 
-      {/* TAB 6: VOLUNTEER HUB */}
+      {/* TAB 5: VOLUNTEER HUB */}
       {currentTab === 'volunteer' && (
         <VolunteerHub showToast={showToastAlert} />
+      )}
+
+      {/* TAB 6: ASSISTANCE REQUESTS */}
+      {currentTab === 'funding' && (
+        <FundingRequests showToast={showToastAlert} />
       )}
 
       {/* Toast Alert popup */}

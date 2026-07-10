@@ -157,3 +157,12 @@ model Partner {
   name  String
   image String
 }
+
+model FundingRequest {
+  id           Int      @id @default(autoincrement())
+  organization String
+  contactPhone String
+  email        String
+  description  String
+  createdAt    DateTime @default(now())
+}
