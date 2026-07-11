@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config/constants';
 
 export default function FundingRequests({ showToast }) {
   const [requests, setRequests] = useState([]);
@@ -11,7 +12,7 @@ export default function FundingRequests({ showToast }) {
   const fetchRequests = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:5000/api/funding-request');
+      const res = await fetch(`${API_BASE_URL}/funding-request`);
       if (!res.ok) throw new Error('Failed to fetch requests');
       const data = await res.json();
       setRequests(data);

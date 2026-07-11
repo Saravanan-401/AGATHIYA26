@@ -1,10 +1,20 @@
 model User {
-  id           Int      @id @default(autoincrement())
-  name         String
-  email        String   @unique
-  password     String
-  phone        String   @default("")
-  registeredAt DateTime @default(now())
+  id              Int      @id @default(autoincrement())
+  name            String
+  email           String   @unique
+  password        String
+  phone           String   @default("")
+  registeredAt    DateTime @default(now())
+  isEmailVerified Boolean  @default(false)
+}
+
+model OtpVerification {
+  id        Int      @id @default(autoincrement())
+  email     String
+  otp       String
+  purpose   String // 'REGISTER' or 'RESET_PASSWORD'
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
 
 model Donation {

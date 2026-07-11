@@ -58,11 +58,11 @@ export default function HomePage() {
     }
   ]);
   const [partnersList, setPartnersList] = useState([
-    { name: 'GiveIndia', image: 'https://placehold.co/150x80?text=GiveIndia' },
-    { name: 'Goonj', image: 'https://placehold.co/150x80?text=Goonj' },
-    { name: 'Akshaya Patra', image: 'https://placehold.co/150x80?text=AkshayaPatra' },
-    { name: 'HelpAge India', image: 'https://placehold.co/150x80?text=HelpAgeIndia' },
-    { name: 'Cry Org', image: 'https://placehold.co/150x80?text=CryOrg' }
+    { name: 'Partner 1', image: '/ngo logos/066c13ff-9391-4175-b22e-93d6a6b0121e.jpg' },
+    { name: 'Partner 2', image: '/ngo logos/1642a24d-cc37-4724-ae7f-83aa67838f76.png' },
+    { name: 'Partner 3', image: '/ngo logos/21b6ed62-3a8b-4cef-bcde-6cb2b7bd9480.png' },
+    { name: 'Partner 4', image: '/ngo logos/2a0c7cd3-b703-4320-a8ec-e82f581a122e.jpg' },
+    { name: 'Partner 5', image: '/ngo logos/2ab786e1-4dbe-4fbf-a844-34dbe661aaf1.jpg' }
   ]);
   const [slides, setSlides] = useState([
     {
@@ -196,40 +196,42 @@ export default function HomePage() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  if (isLoading) {
+    return (
+      <div style={{
+        height: '100vh',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'var(--white)',
+        color: 'var(--primary)',
+        gap: '20px'
+      }}>
+        <div style={{
+          width: '60px',
+          height: '60px',
+          border: '4px solid rgba(0, 166, 81, 0.1)',
+          borderTop: '4px solid var(--primary)',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite'
+        }} />
+        <h2 style={{ fontSize: '1.2rem', fontWeight: '600' }}>Loading Agathiya Foundation...</h2>
+      </div>
+    );
+  }
+
   return (
     <div>
-      {/* 1. Hero Banner Carousel / Skeleton Loader */}
-      {isLoading ? (
-        <div className="heroSkeleton" style={{
-          height: '70vh',
-          minHeight: '500px',
-          background: 'linear-gradient(135deg, #0b0f19 0%, #111827 100%)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '16px',
-          color: 'var(--white)',
-          textAlign: 'center'
-        }}>
-          <div className="skeletonSpinner" style={{
-            width: '40px',
-            height: '40px',
-            border: '3px solid rgba(255,255,255,0.1)',
-            borderTop: '3px solid var(--accent)',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite'
-          }} />
-          <span style={{ fontSize: '0.9rem', color: 'var(--gray-400)', letterSpacing: '0.05em' }}>Loading Campaigns...</span>
-        </div>
-      ) : (
+      {/* 1. Hero Banner Carousel */}
+
         <HeroCarousel 
           slides={slides} 
           activeSlide={activeSlide} 
           setActiveSlide={setActiveSlide} 
           triggerDonation={triggerDonation} 
         />
-      )}
 
       {/* 2. Recent Donors Feed / Ticker */}
       <section className="tickerSection">

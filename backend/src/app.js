@@ -9,7 +9,7 @@ const app = express();
 
 // Enable CORS for frontend clients
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001'],
+  origin: '*', // Allow all origins for production
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -32,6 +32,7 @@ const financialRoutes = require('./routes/financial.routes');
 const trafficRoutes = require('./routes/traffic.routes');
 const volunteerRoutes = require('./routes/volunteer.routes');
 const fundingRequestRoutes = require('./routes/fundingRequest.routes');
+const paymentRoutes = require('./routes/payment.routes');
 
 // Mount routes
 app.use('/api/auth', authRoutes);
@@ -43,6 +44,7 @@ app.use('/api/financial', financialRoutes);
 app.use('/api/traffic', trafficRoutes);
 app.use('/api/volunteer', volunteerRoutes);
 app.use('/api/funding-request', fundingRequestRoutes);
+app.use('/api/payment', paymentRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

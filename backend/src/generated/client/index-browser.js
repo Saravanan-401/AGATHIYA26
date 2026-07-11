@@ -128,7 +128,17 @@ exports.Prisma.UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   phone: 'phone',
-  registeredAt: 'registeredAt'
+  registeredAt: 'registeredAt',
+  isEmailVerified: 'isEmailVerified'
+};
+
+exports.Prisma.OtpVerificationScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  otp: 'otp',
+  purpose: 'purpose',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.DonationScalarFieldEnum = {
@@ -304,6 +314,7 @@ exports.Prisma.QueryMode = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  OtpVerification: 'OtpVerification',
   Donation: 'Donation',
   Slide: 'Slide',
   MonthlyMission: 'MonthlyMission',

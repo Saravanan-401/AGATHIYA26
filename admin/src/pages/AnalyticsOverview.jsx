@@ -46,21 +46,27 @@ export default function AnalyticsOverview({
   const successRate = totalTarget > 0 ? (totalRaised / totalTarget) * 100 : 84.6;
 
   // 3. Donation Sources calculation for Pie Chart
-  const sources = ['Website', 'QR Code', 'UPI', 'Razorpay', 'PayPal', 'Offline Entry'];
-  const sourceColors = {
+  const sourceCounts = donations.reduce((acc, d) => {
+    const src = d.source || 'Website';
+    acc[src] = (acc[src] || 0) + d.amount;
+    return acc;
+  }, {});
+
+  const sources = Object.keys(sourceCounts);
+  
+  const predefinedColors = {
     'Website': '#10b981',      // Emerald Green
     'QR Code': '#f59e0b',      // Amber
     'UPI': '#3b82f6',          // Sky Blue
-    'Razorpay': '#8b5cf6',      // Violet
-    'PayPal': '#ec4899',        // Pink
-    'Offline Entry': '#64748b'  // Slate
+    'Razorpay': '#8b5cf6',     // Violet
+    'PayPal': '#ec4899',       // Pink
+    'Offline Entry': '#64748b',// Slate
+    'Card': '#ef4444',         // Red
+    'Netbanking': '#14b8a6',   // Teal
+    'Wallet': '#f97316'        // Orange
   };
 
-  const sourceCounts = sources.reduce((acc, src) => {
-    const total = donations.filter(d => d.source === src).reduce((sum, d) => sum + d.amount, 0);
-    acc[src] = total;
-    return acc;
-  }, {});
+  const getSourceColor = (src) => predefinedColors[src] || '#8b5cf6';
 
   const totalSourceFunds = Object.values(sourceCounts).reduce((sum, val) => sum + val, 0) || 1;
 
@@ -87,7 +93,7 @@ export default function AnalyticsOverview({
       value,
       percentage: (percentage * 100).toFixed(1),
       pathData: value > 0 ? `M 100 100 L ${x1} ${y1} A 80 80 0 ${largeArcFlag} 1 ${x2} ${y2} Z` : '',
-      color: sourceColors[src]
+      color: getSourceColor(src)
     };
   }).filter(seg => seg.value > 0);
 
@@ -149,6 +155,21 @@ export default function AnalyticsOverview({
   }, '');
 
   const areaPath = linePath ? `${linePath} L ${chartPoints[6].x} 140 L ${chartPoints[0].x} 140 Z` : '';
+
+  // 7. Calculate campaign category totals
+  const campaignCategories = donations.reduce((acc, d) => {
+    const title = d.campaignTitle || 'General Fund';
+    if (!acc[title]) {
+      acc[title] = 0;
+    }
+    acc[title] += d.amount;
+    return acc;
+  }, {});
+
+  const categoryCards = Object.entries(campaignCategories).map(([title, amount]) => ({
+    title,
+    amount
+  })).sort((a, b) => b.amount - a.amount); // Sort by highest amount first
 
   return (
     <div style={{ animation: 'fadeIn 0.5s ease' }}>
@@ -394,7 +415,7 @@ export default function AnalyticsOverview({
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px', width: '100%', borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
               {sources.map(src => (
                 <div key={src} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem' }}>
-                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: sourceColors[src] }}></div>
+                  <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: getSourceColor(src) }}></div>
                   <span style={{ color: '#475569', fontWeight: 550 }}>{src}:</span>
                   <strong style={{ marginLeft: 'auto', color: '#0f172a' }}>₹{sourceCounts[src].toLocaleString('en-IN')}</strong>
                 </div>
@@ -404,6 +425,29 @@ export default function AnalyticsOverview({
         </div>
 
       </div>
+
+      {/* Campaign Categories Breakdown */}
+      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '20px', marginTop: '20px' }}>Campaign Contributions Breakdown</h3>
+      <div className="dashboard-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '32px' }}>
+        {categoryCards.length === 0 ? (
+          <div style={{ padding: '24px', color: '#64748b' }}>No campaign contributions yet.</div>
+        ) : (
+          categoryCards.map((card, idx) => (
+            <div key={idx} className="dashboard-card" style={{ padding: '20px', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{ backgroundColor: 'rgba(99, 102, 241, 0.1)', color: '#6366f1', padding: '12px', borderRadius: '12px' }}>
+                <Layers size={24} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h4 style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={card.title}>
+                  {card.title}
+                </h4>
+                <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>₹{card.amount.toLocaleString('en-IN')}</div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
     </div>
   );
 }

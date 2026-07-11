@@ -4,8 +4,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(31, 41, 55, 0.6);
-  backdrop-filter: blur(6px);
+  background-color: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -17,119 +17,125 @@
 .modal {
   background-color: var(--white);
   width: 100%;
-  max-width: 450px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--gray-200);
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
   position: relative;
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .closeBtn {
   position: absolute;
   top: 16px;
   right: 16px;
-  background: none;
+  background: var(--gray-100);
   border: none;
-  color: var(--gray-400);
+  color: var(--gray-500);
   cursor: pointer;
-  padding: 4px;
+  padding: 6px;
   border-radius: 50%;
-  transition: var(--transition);
+  transition: all 0.2s ease;
   z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .closeBtn:hover {
-  background-color: var(--gray-100);
-  color: var(--dark);
+  background-color: #FEE2E2;
+  color: #EF4444;
+  transform: rotate(90deg);
 }
 
 .tabs {
   display: flex;
-  background-color: var(--light);
-  border-bottom: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
+  padding: 6px;
+  margin: 16px 16px 0;
+  border-radius: 12px;
+  gap: 4px;
 }
 
 .tab {
   flex: 1;
-  padding: 16px;
-  background: none;
+  padding: 12px;
+  background: transparent;
   border: none;
+  border-radius: 8px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--gray-500);
   cursor: pointer;
-  transition: var(--transition);
-  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
 }
 
 .tab:hover {
-  color: var(--brand);
-  background-color: rgba(30, 58, 138, 0.03);
+  color: var(--dark);
 }
 
 .activeTab {
   color: var(--brand);
-  border-bottom-color: var(--brand);
   background-color: var(--white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .content {
-  padding: 32px 24px;
+  padding: 24px 32px 32px;
 }
 
 .title {
-  font-size: 1.5rem;
-  color: var(--brand);
-  margin-bottom: 8px;
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: 6px;
   font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .subtitle {
-  font-size: 0.9rem;
-  color: var(--dark-light);
-  margin-bottom: 24px;
-  line-height: 1.4;
+  font-size: 0.95rem;
+  color: var(--gray-500);
+  margin-bottom: 28px;
+  line-height: 1.5;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .errorAlert {
   background-color: #FEF2F2;
   border: 1px solid #FCA5A5;
   color: #DC2626;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .successAlert {
   background-color: #ECFDF5;
   border: 1px solid #A7F3D0;
   color: #059669;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--dark);
 }
 
 .inputWrapper {
@@ -140,77 +146,105 @@
 
 .inputIcon {
   position: absolute;
-  left: 14px;
+  left: 16px;
   color: var(--gray-400);
   pointer-events: none;
+  transition: color 0.3s ease;
 }
 
 .input {
   width: 100%;
-  padding: 12px 14px 12px 42px;
-  border: 1px solid var(--gray-300);
-  border-radius: 8px;
+  padding: 14px 46px 14px 46px;
+  border: 2px solid var(--gray-200);
+  border-radius: 12px;
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--dark);
-  background-color: var(--white);
-  transition: var(--transition);
+  background-color: var(--gray-50);
+  transition: all 0.3s ease;
+}
+
+.passwordToggleBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.passwordToggleBtn:hover {
+  color: var(--gray-600);
 }
 
 .input:focus {
   outline: none;
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  background-color: var(--white);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.08);
+}
+
+.input:focus + .inputIcon,
+.inputWrapper:focus-within .inputIcon {
+  color: var(--brand);
+}
+
+.forgotBtn {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.forgotBtn:hover {
+  color: var(--brand-dark) !important;
+  text-decoration: underline;
 }
 
 .submitBtn {
-  background-color: var(--primary);
+  background: linear-gradient(135deg, var(--brand) 0%, var(--primary) 100%);
   color: var(--white);
   border: none;
-  padding: 14px;
-  border-radius: 8px;
+  padding: 16px;
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition);
-  margin-top: 8px;
-  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  margin-top: 12px;
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .submitBtn:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
 }
 
 .submitBtn:disabled {
-  background-color: var(--gray-300);
-  color: var(--gray-400);
+  background: var(--gray-300);
+  color: var(--gray-500);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
 
-.footerNote {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--gray-100);
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--gray-500);
-}
-
-.footerNote strong {
-  color: var(--dark);
-}
-
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(8px); }
 }
 
 @keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
 }

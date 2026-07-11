@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { Heart, Download, User, Mail, Phone, Calendar, ArrowLeft, ShieldCheck, Award } from 'lucide-react';
@@ -16,6 +16,26 @@ export default function ProfilePage() {
   const [phone, setPhone] = useState(currentUser?.phone || '');
   const [isEditing, setIsEditing] = useState(false);
   const [feedback, setFeedback] = useState({ error: '', success: '' });
+
+  const [donations, setDonations] = useState([]);
+  const [fetchingDonations, setFetchingDonations] = useState(false);
+
+  useEffect(() => {
+    if (currentUser?.email) {
+      setFetchingDonations(true);
+      fetch(`http://localhost:5000/api/payment/donations/me?email=${currentUser.email}`)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data)) {
+            setDonations(data);
+          }
+        })
+        .catch(err => console.error('Failed to fetch donations:', err))
+        .finally(() => setFetchingDonations(false));
+    }
+  }, [currentUser]);
+
+  const lastDonation = donations[0] || null;
 
   // Handle updates
   const handleUpdateProfile = (e) => {
@@ -50,7 +70,7 @@ export default function ProfilePage() {
   };
 
   // Dynamic receipt HTML generator and downloader
-  const handleDownloadReceipt = (donation) => {
+  const handleDownloadReceipt = async (donation) => {
     const receiptHtml = `
       <!DOCTYPE html>
       <html lang="en">
@@ -173,51 +193,7 @@ export default function ProfilePage() {
             position: relative;
             z-index: 1;
           }
-          .footer-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 40px;
-            position: relative;
-            z-index: 1;
-          }
-          .signature-box {
-            text-align: center;
-            width: 160px;
-          }
-          .signature-image {
-            font-family: 'Brush Script MT', cursive, sans-serif;
-            font-size: 24px;
-            color: #1E3A8A;
-            border-bottom: 1px solid #9CA3AF;
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-            font-style: italic;
-          }
-          .signature-title {
-            font-size: 11px;
-            color: #6B7280;
-            font-weight: 600;
-            text-transform: uppercase;
-          }
-          .seal-box {
-            text-align: center;
-          }
-          .seal-badge {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            border: 2px dashed #1E3A8A;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            font-weight: 800;
-            color: #1E3A8A;
-            text-transform: uppercase;
-            margin: 0 auto 6px auto;
-            transform: rotate(-10deg);
-          }
+
           .print-note {
             text-align: center;
             font-size: 11px;
@@ -241,7 +217,7 @@ export default function ProfilePage() {
           <div class="watermark">AGATHIYA</div>
           
           <div class="header">
-            <h1 class="logo">Agathiya <span class="logo-dot">Foundation</span></h1>
+            <img src="${window.location.origin}/Agathiya-07.png" alt="Agathiya Foundation" style="max-height: 80px; margin-bottom: 15px;" />
             <p class="tagline">Dedicated to Social Welfare and Protection</p>
           </div>
           
@@ -284,17 +260,6 @@ export default function ProfilePage() {
             Receipt generated electronically. No signature required.
           </div>
           
-          <div class="footer-section">
-            <div class="seal-box">
-              <div class="seal-badge">Verified<br/>Agathiya<br/>Trustee</div>
-              <div class="signature-title">Official Seal</div>
-            </div>
-            
-            <div class="signature-box">
-              <div class="signature-image">K. Ramalingam</div>
-              <div class="signature-title">Managing Trustee</div>
-            </div>
-          </div>
           
           <p class="print-note">Press Ctrl+P / Cmd+P to print or save this receipt as a PDF.</p>
         </div>
@@ -302,15 +267,31 @@ export default function ProfilePage() {
       </html>
     `;
 
-    const blob = new Blob([receiptHtml], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Agathiya_Receipt_${donation.id}.html`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    try {
+      if (!window.html2pdf) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+      
+      const opt = {
+        margin:       [10, 10, 10, 10], // top, left, bottom, right in mm
+        filename:     `Agathiya_Receipt_${donation.id}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      // html2pdf can parse full HTML strings directly
+      window.html2pdf().from(receiptHtml).set(opt).save();
+    } catch (err) {
+      console.error('Failed to generate PDF receipt:', err);
+      alert('Failed to generate PDF. Please try again later.');
+    }
   };
 
   if (loading) {
@@ -353,9 +334,6 @@ export default function ProfilePage() {
       </div>
     );
   }
-
-  const donations = currentUser.donations || [];
-  const lastDonation = donations[0] || null;
 
   return (
     <div className="container" style={{ padding: '48px 24px', minHeight: '80vh' }}>

@@ -64,8 +64,8 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Agathiya Foundation. All rights reserved. Created with <Heart size={14} color="var(--primary)" fill="var(--primary)" style={{ display: 'inline-block', verticalAlign: 'middle' }} /> for social good.
           </div>
           <div className={styles.bottomLinks}>
-            <Link href="#" className={styles.bottomLink}>Privacy Policy</Link>
-            <Link href="#" className={styles.bottomLink}>Terms of Service</Link>
+            <a href="/PRIVCY.pdf" target="_blank" rel="noopener noreferrer" className={styles.bottomLink}>Privacy Policy</a>
+            <a href="/TERMS.pdf" target="_blank" rel="noopener noreferrer" className={styles.bottomLink}>Terms of Service</a>
             <Link href="#" className={styles.bottomLink}>Sitemap</Link>
           </div>
           

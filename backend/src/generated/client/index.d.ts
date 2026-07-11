@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model OtpVerification
+ * 
+ */
+export type OtpVerification = $Result.DefaultSelection<Prisma.$OtpVerificationPayload>
+/**
  * Model Donation
  * 
  */
@@ -221,6 +226,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs>;
+
+  /**
+   * `prisma.otpVerification`: Exposes CRUD operations for the **OtpVerification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OtpVerifications
+    * const otpVerifications = await prisma.otpVerification.findMany()
+    * ```
+    */
+  get otpVerification(): Prisma.OtpVerificationDelegate<ExtArgs>;
 
   /**
    * `prisma.donation`: Exposes CRUD operations for the **Donation** model.
@@ -803,6 +818,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    OtpVerification: 'OtpVerification',
     Donation: 'Donation',
     Slide: 'Slide',
     MonthlyMission: 'MonthlyMission',
@@ -832,7 +848,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "donation" | "slide" | "monthlyMission" | "fundraiser" | "cause" | "beneficiaryAnalytics" | "financialDashboard" | "trafficAnalytics" | "volunteerDashboard" | "volunteer" | "blogPost" | "fAQ" | "partner" | "fundingRequest"
+      modelProps: "user" | "otpVerification" | "donation" | "slide" | "monthlyMission" | "fundraiser" | "cause" | "beneficiaryAnalytics" | "financialDashboard" | "trafficAnalytics" | "volunteerDashboard" | "volunteer" | "blogPost" | "fAQ" | "partner" | "fundingRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -903,6 +919,76 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      OtpVerification: {
+        payload: Prisma.$OtpVerificationPayload<ExtArgs>
+        fields: Prisma.OtpVerificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OtpVerificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OtpVerificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          findFirst: {
+            args: Prisma.OtpVerificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OtpVerificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          findMany: {
+            args: Prisma.OtpVerificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>[]
+          }
+          create: {
+            args: Prisma.OtpVerificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          createMany: {
+            args: Prisma.OtpVerificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OtpVerificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>[]
+          }
+          delete: {
+            args: Prisma.OtpVerificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          update: {
+            args: Prisma.OtpVerificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.OtpVerificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OtpVerificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OtpVerificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OtpVerificationPayload>
+          }
+          aggregate: {
+            args: Prisma.OtpVerificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOtpVerification>
+          }
+          groupBy: {
+            args: Prisma.OtpVerificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OtpVerificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OtpVerificationCountArgs<ExtArgs>
+            result: $Utils.Optional<OtpVerificationCountAggregateOutputType> | number
           }
         }
       }
@@ -2074,6 +2160,7 @@ export namespace Prisma {
     password: string | null
     phone: string | null
     registeredAt: Date | null
+    isEmailVerified: boolean | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -2083,6 +2170,7 @@ export namespace Prisma {
     password: string | null
     phone: string | null
     registeredAt: Date | null
+    isEmailVerified: boolean | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -2092,6 +2180,7 @@ export namespace Prisma {
     password: number
     phone: number
     registeredAt: number
+    isEmailVerified: number
     _all: number
   }
 
@@ -2111,6 +2200,7 @@ export namespace Prisma {
     password?: true
     phone?: true
     registeredAt?: true
+    isEmailVerified?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -2120,6 +2210,7 @@ export namespace Prisma {
     password?: true
     phone?: true
     registeredAt?: true
+    isEmailVerified?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -2129,6 +2220,7 @@ export namespace Prisma {
     password?: true
     phone?: true
     registeredAt?: true
+    isEmailVerified?: true
     _all?: true
   }
 
@@ -2225,6 +2317,7 @@ export namespace Prisma {
     password: string
     phone: string
     registeredAt: Date
+    isEmailVerified: boolean
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -2253,6 +2346,7 @@ export namespace Prisma {
     password?: boolean
     phone?: boolean
     registeredAt?: boolean
+    isEmailVerified?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2262,6 +2356,7 @@ export namespace Prisma {
     password?: boolean
     phone?: boolean
     registeredAt?: boolean
+    isEmailVerified?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -2271,6 +2366,7 @@ export namespace Prisma {
     password?: boolean
     phone?: boolean
     registeredAt?: boolean
+    isEmailVerified?: boolean
   }
 
 
@@ -2284,6 +2380,7 @@ export namespace Prisma {
       password: string
       phone: string
       registeredAt: Date
+      isEmailVerified: boolean
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2683,6 +2780,7 @@ export namespace Prisma {
     readonly password: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
     readonly registeredAt: FieldRef<"User", 'DateTime'>
+    readonly isEmailVerified: FieldRef<"User", 'Boolean'>
   }
     
 
@@ -2968,6 +3066,930 @@ export namespace Prisma {
      * Select specific fields to fetch from the User
      */
     select?: UserSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OtpVerification
+   */
+
+  export type AggregateOtpVerification = {
+    _count: OtpVerificationCountAggregateOutputType | null
+    _avg: OtpVerificationAvgAggregateOutputType | null
+    _sum: OtpVerificationSumAggregateOutputType | null
+    _min: OtpVerificationMinAggregateOutputType | null
+    _max: OtpVerificationMaxAggregateOutputType | null
+  }
+
+  export type OtpVerificationAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type OtpVerificationSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type OtpVerificationMinAggregateOutputType = {
+    id: number | null
+    email: string | null
+    otp: string | null
+    purpose: string | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type OtpVerificationMaxAggregateOutputType = {
+    id: number | null
+    email: string | null
+    otp: string | null
+    purpose: string | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type OtpVerificationCountAggregateOutputType = {
+    id: number
+    email: number
+    otp: number
+    purpose: number
+    expiresAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type OtpVerificationAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type OtpVerificationSumAggregateInputType = {
+    id?: true
+  }
+
+  export type OtpVerificationMinAggregateInputType = {
+    id?: true
+    email?: true
+    otp?: true
+    purpose?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type OtpVerificationMaxAggregateInputType = {
+    id?: true
+    email?: true
+    otp?: true
+    purpose?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type OtpVerificationCountAggregateInputType = {
+    id?: true
+    email?: true
+    otp?: true
+    purpose?: true
+    expiresAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type OtpVerificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OtpVerification to aggregate.
+     */
+    where?: OtpVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OtpVerifications to fetch.
+     */
+    orderBy?: OtpVerificationOrderByWithRelationInput | OtpVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OtpVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OtpVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OtpVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OtpVerifications
+    **/
+    _count?: true | OtpVerificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OtpVerificationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OtpVerificationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OtpVerificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OtpVerificationMaxAggregateInputType
+  }
+
+  export type GetOtpVerificationAggregateType<T extends OtpVerificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateOtpVerification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOtpVerification[P]>
+      : GetScalarType<T[P], AggregateOtpVerification[P]>
+  }
+
+
+
+
+  export type OtpVerificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OtpVerificationWhereInput
+    orderBy?: OtpVerificationOrderByWithAggregationInput | OtpVerificationOrderByWithAggregationInput[]
+    by: OtpVerificationScalarFieldEnum[] | OtpVerificationScalarFieldEnum
+    having?: OtpVerificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OtpVerificationCountAggregateInputType | true
+    _avg?: OtpVerificationAvgAggregateInputType
+    _sum?: OtpVerificationSumAggregateInputType
+    _min?: OtpVerificationMinAggregateInputType
+    _max?: OtpVerificationMaxAggregateInputType
+  }
+
+  export type OtpVerificationGroupByOutputType = {
+    id: number
+    email: string
+    otp: string
+    purpose: string
+    expiresAt: Date
+    createdAt: Date
+    _count: OtpVerificationCountAggregateOutputType | null
+    _avg: OtpVerificationAvgAggregateOutputType | null
+    _sum: OtpVerificationSumAggregateOutputType | null
+    _min: OtpVerificationMinAggregateOutputType | null
+    _max: OtpVerificationMaxAggregateOutputType | null
+  }
+
+  type GetOtpVerificationGroupByPayload<T extends OtpVerificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OtpVerificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OtpVerificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OtpVerificationGroupByOutputType[P]>
+            : GetScalarType<T[P], OtpVerificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OtpVerificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    otp?: boolean
+    purpose?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["otpVerification"]>
+
+  export type OtpVerificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    otp?: boolean
+    purpose?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["otpVerification"]>
+
+  export type OtpVerificationSelectScalar = {
+    id?: boolean
+    email?: boolean
+    otp?: boolean
+    purpose?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $OtpVerificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OtpVerification"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      email: string
+      otp: string
+      purpose: string
+      expiresAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["otpVerification"]>
+    composites: {}
+  }
+
+  type OtpVerificationGetPayload<S extends boolean | null | undefined | OtpVerificationDefaultArgs> = $Result.GetResult<Prisma.$OtpVerificationPayload, S>
+
+  type OtpVerificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<OtpVerificationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: OtpVerificationCountAggregateInputType | true
+    }
+
+  export interface OtpVerificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OtpVerification'], meta: { name: 'OtpVerification' } }
+    /**
+     * Find zero or one OtpVerification that matches the filter.
+     * @param {OtpVerificationFindUniqueArgs} args - Arguments to find a OtpVerification
+     * @example
+     * // Get one OtpVerification
+     * const otpVerification = await prisma.otpVerification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OtpVerificationFindUniqueArgs>(args: SelectSubset<T, OtpVerificationFindUniqueArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one OtpVerification that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {OtpVerificationFindUniqueOrThrowArgs} args - Arguments to find a OtpVerification
+     * @example
+     * // Get one OtpVerification
+     * const otpVerification = await prisma.otpVerification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OtpVerificationFindUniqueOrThrowArgs>(args: SelectSubset<T, OtpVerificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first OtpVerification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationFindFirstArgs} args - Arguments to find a OtpVerification
+     * @example
+     * // Get one OtpVerification
+     * const otpVerification = await prisma.otpVerification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OtpVerificationFindFirstArgs>(args?: SelectSubset<T, OtpVerificationFindFirstArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first OtpVerification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationFindFirstOrThrowArgs} args - Arguments to find a OtpVerification
+     * @example
+     * // Get one OtpVerification
+     * const otpVerification = await prisma.otpVerification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OtpVerificationFindFirstOrThrowArgs>(args?: SelectSubset<T, OtpVerificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more OtpVerifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OtpVerifications
+     * const otpVerifications = await prisma.otpVerification.findMany()
+     * 
+     * // Get first 10 OtpVerifications
+     * const otpVerifications = await prisma.otpVerification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const otpVerificationWithIdOnly = await prisma.otpVerification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OtpVerificationFindManyArgs>(args?: SelectSubset<T, OtpVerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a OtpVerification.
+     * @param {OtpVerificationCreateArgs} args - Arguments to create a OtpVerification.
+     * @example
+     * // Create one OtpVerification
+     * const OtpVerification = await prisma.otpVerification.create({
+     *   data: {
+     *     // ... data to create a OtpVerification
+     *   }
+     * })
+     * 
+     */
+    create<T extends OtpVerificationCreateArgs>(args: SelectSubset<T, OtpVerificationCreateArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many OtpVerifications.
+     * @param {OtpVerificationCreateManyArgs} args - Arguments to create many OtpVerifications.
+     * @example
+     * // Create many OtpVerifications
+     * const otpVerification = await prisma.otpVerification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OtpVerificationCreateManyArgs>(args?: SelectSubset<T, OtpVerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OtpVerifications and returns the data saved in the database.
+     * @param {OtpVerificationCreateManyAndReturnArgs} args - Arguments to create many OtpVerifications.
+     * @example
+     * // Create many OtpVerifications
+     * const otpVerification = await prisma.otpVerification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OtpVerifications and only return the `id`
+     * const otpVerificationWithIdOnly = await prisma.otpVerification.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OtpVerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, OtpVerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a OtpVerification.
+     * @param {OtpVerificationDeleteArgs} args - Arguments to delete one OtpVerification.
+     * @example
+     * // Delete one OtpVerification
+     * const OtpVerification = await prisma.otpVerification.delete({
+     *   where: {
+     *     // ... filter to delete one OtpVerification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OtpVerificationDeleteArgs>(args: SelectSubset<T, OtpVerificationDeleteArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one OtpVerification.
+     * @param {OtpVerificationUpdateArgs} args - Arguments to update one OtpVerification.
+     * @example
+     * // Update one OtpVerification
+     * const otpVerification = await prisma.otpVerification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OtpVerificationUpdateArgs>(args: SelectSubset<T, OtpVerificationUpdateArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more OtpVerifications.
+     * @param {OtpVerificationDeleteManyArgs} args - Arguments to filter OtpVerifications to delete.
+     * @example
+     * // Delete a few OtpVerifications
+     * const { count } = await prisma.otpVerification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OtpVerificationDeleteManyArgs>(args?: SelectSubset<T, OtpVerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OtpVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OtpVerifications
+     * const otpVerification = await prisma.otpVerification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OtpVerificationUpdateManyArgs>(args: SelectSubset<T, OtpVerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OtpVerification.
+     * @param {OtpVerificationUpsertArgs} args - Arguments to update or create a OtpVerification.
+     * @example
+     * // Update or create a OtpVerification
+     * const otpVerification = await prisma.otpVerification.upsert({
+     *   create: {
+     *     // ... data to create a OtpVerification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OtpVerification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OtpVerificationUpsertArgs>(args: SelectSubset<T, OtpVerificationUpsertArgs<ExtArgs>>): Prisma__OtpVerificationClient<$Result.GetResult<Prisma.$OtpVerificationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of OtpVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationCountArgs} args - Arguments to filter OtpVerifications to count.
+     * @example
+     * // Count the number of OtpVerifications
+     * const count = await prisma.otpVerification.count({
+     *   where: {
+     *     // ... the filter for the OtpVerifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends OtpVerificationCountArgs>(
+      args?: Subset<T, OtpVerificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OtpVerificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OtpVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OtpVerificationAggregateArgs>(args: Subset<T, OtpVerificationAggregateArgs>): Prisma.PrismaPromise<GetOtpVerificationAggregateType<T>>
+
+    /**
+     * Group by OtpVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OtpVerificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OtpVerificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OtpVerificationGroupByArgs['orderBy'] }
+        : { orderBy?: OtpVerificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OtpVerificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOtpVerificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OtpVerification model
+   */
+  readonly fields: OtpVerificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OtpVerification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OtpVerificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OtpVerification model
+   */ 
+  interface OtpVerificationFieldRefs {
+    readonly id: FieldRef<"OtpVerification", 'Int'>
+    readonly email: FieldRef<"OtpVerification", 'String'>
+    readonly otp: FieldRef<"OtpVerification", 'String'>
+    readonly purpose: FieldRef<"OtpVerification", 'String'>
+    readonly expiresAt: FieldRef<"OtpVerification", 'DateTime'>
+    readonly createdAt: FieldRef<"OtpVerification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OtpVerification findUnique
+   */
+  export type OtpVerificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter, which OtpVerification to fetch.
+     */
+    where: OtpVerificationWhereUniqueInput
+  }
+
+  /**
+   * OtpVerification findUniqueOrThrow
+   */
+  export type OtpVerificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter, which OtpVerification to fetch.
+     */
+    where: OtpVerificationWhereUniqueInput
+  }
+
+  /**
+   * OtpVerification findFirst
+   */
+  export type OtpVerificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter, which OtpVerification to fetch.
+     */
+    where?: OtpVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OtpVerifications to fetch.
+     */
+    orderBy?: OtpVerificationOrderByWithRelationInput | OtpVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OtpVerifications.
+     */
+    cursor?: OtpVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OtpVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OtpVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OtpVerifications.
+     */
+    distinct?: OtpVerificationScalarFieldEnum | OtpVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * OtpVerification findFirstOrThrow
+   */
+  export type OtpVerificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter, which OtpVerification to fetch.
+     */
+    where?: OtpVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OtpVerifications to fetch.
+     */
+    orderBy?: OtpVerificationOrderByWithRelationInput | OtpVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OtpVerifications.
+     */
+    cursor?: OtpVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OtpVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OtpVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OtpVerifications.
+     */
+    distinct?: OtpVerificationScalarFieldEnum | OtpVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * OtpVerification findMany
+   */
+  export type OtpVerificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter, which OtpVerifications to fetch.
+     */
+    where?: OtpVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OtpVerifications to fetch.
+     */
+    orderBy?: OtpVerificationOrderByWithRelationInput | OtpVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OtpVerifications.
+     */
+    cursor?: OtpVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OtpVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OtpVerifications.
+     */
+    skip?: number
+    distinct?: OtpVerificationScalarFieldEnum | OtpVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * OtpVerification create
+   */
+  export type OtpVerificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * The data needed to create a OtpVerification.
+     */
+    data: XOR<OtpVerificationCreateInput, OtpVerificationUncheckedCreateInput>
+  }
+
+  /**
+   * OtpVerification createMany
+   */
+  export type OtpVerificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OtpVerifications.
+     */
+    data: OtpVerificationCreateManyInput | OtpVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OtpVerification createManyAndReturn
+   */
+  export type OtpVerificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many OtpVerifications.
+     */
+    data: OtpVerificationCreateManyInput | OtpVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OtpVerification update
+   */
+  export type OtpVerificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * The data needed to update a OtpVerification.
+     */
+    data: XOR<OtpVerificationUpdateInput, OtpVerificationUncheckedUpdateInput>
+    /**
+     * Choose, which OtpVerification to update.
+     */
+    where: OtpVerificationWhereUniqueInput
+  }
+
+  /**
+   * OtpVerification updateMany
+   */
+  export type OtpVerificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OtpVerifications.
+     */
+    data: XOR<OtpVerificationUpdateManyMutationInput, OtpVerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which OtpVerifications to update
+     */
+    where?: OtpVerificationWhereInput
+  }
+
+  /**
+   * OtpVerification upsert
+   */
+  export type OtpVerificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * The filter to search for the OtpVerification to update in case it exists.
+     */
+    where: OtpVerificationWhereUniqueInput
+    /**
+     * In case the OtpVerification found by the `where` argument doesn't exist, create a new OtpVerification with this data.
+     */
+    create: XOR<OtpVerificationCreateInput, OtpVerificationUncheckedCreateInput>
+    /**
+     * In case the OtpVerification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OtpVerificationUpdateInput, OtpVerificationUncheckedUpdateInput>
+  }
+
+  /**
+   * OtpVerification delete
+   */
+  export type OtpVerificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
+    /**
+     * Filter which OtpVerification to delete.
+     */
+    where: OtpVerificationWhereUniqueInput
+  }
+
+  /**
+   * OtpVerification deleteMany
+   */
+  export type OtpVerificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OtpVerifications to delete
+     */
+    where?: OtpVerificationWhereInput
+  }
+
+  /**
+   * OtpVerification without action
+   */
+  export type OtpVerificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OtpVerification
+     */
+    select?: OtpVerificationSelect<ExtArgs> | null
   }
 
 
@@ -16527,10 +17549,23 @@ export namespace Prisma {
     email: 'email',
     password: 'password',
     phone: 'phone',
-    registeredAt: 'registeredAt'
+    registeredAt: 'registeredAt',
+    isEmailVerified: 'isEmailVerified'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const OtpVerificationScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    otp: 'otp',
+    purpose: 'purpose',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+  };
+
+  export type OtpVerificationScalarFieldEnum = (typeof OtpVerificationScalarFieldEnum)[keyof typeof OtpVerificationScalarFieldEnum]
 
 
   export const DonationScalarFieldEnum: {
@@ -16799,6 +17834,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -16825,6 +17867,7 @@ export namespace Prisma {
     password?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
     registeredAt?: DateTimeFilter<"User"> | Date | string
+    isEmailVerified?: BoolFilter<"User"> | boolean
   }
 
   export type UserOrderByWithRelationInput = {
@@ -16834,6 +17877,7 @@ export namespace Prisma {
     password?: SortOrder
     phone?: SortOrder
     registeredAt?: SortOrder
+    isEmailVerified?: SortOrder
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -16846,6 +17890,7 @@ export namespace Prisma {
     password?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
     registeredAt?: DateTimeFilter<"User"> | Date | string
+    isEmailVerified?: BoolFilter<"User"> | boolean
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -16855,6 +17900,7 @@ export namespace Prisma {
     password?: SortOrder
     phone?: SortOrder
     registeredAt?: SortOrder
+    isEmailVerified?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -16872,6 +17918,66 @@ export namespace Prisma {
     password?: StringWithAggregatesFilter<"User"> | string
     phone?: StringWithAggregatesFilter<"User"> | string
     registeredAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    isEmailVerified?: BoolWithAggregatesFilter<"User"> | boolean
+  }
+
+  export type OtpVerificationWhereInput = {
+    AND?: OtpVerificationWhereInput | OtpVerificationWhereInput[]
+    OR?: OtpVerificationWhereInput[]
+    NOT?: OtpVerificationWhereInput | OtpVerificationWhereInput[]
+    id?: IntFilter<"OtpVerification"> | number
+    email?: StringFilter<"OtpVerification"> | string
+    otp?: StringFilter<"OtpVerification"> | string
+    purpose?: StringFilter<"OtpVerification"> | string
+    expiresAt?: DateTimeFilter<"OtpVerification"> | Date | string
+    createdAt?: DateTimeFilter<"OtpVerification"> | Date | string
+  }
+
+  export type OtpVerificationOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    otp?: SortOrder
+    purpose?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OtpVerificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: OtpVerificationWhereInput | OtpVerificationWhereInput[]
+    OR?: OtpVerificationWhereInput[]
+    NOT?: OtpVerificationWhereInput | OtpVerificationWhereInput[]
+    email?: StringFilter<"OtpVerification"> | string
+    otp?: StringFilter<"OtpVerification"> | string
+    purpose?: StringFilter<"OtpVerification"> | string
+    expiresAt?: DateTimeFilter<"OtpVerification"> | Date | string
+    createdAt?: DateTimeFilter<"OtpVerification"> | Date | string
+  }, "id">
+
+  export type OtpVerificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    otp?: SortOrder
+    purpose?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: OtpVerificationCountOrderByAggregateInput
+    _avg?: OtpVerificationAvgOrderByAggregateInput
+    _max?: OtpVerificationMaxOrderByAggregateInput
+    _min?: OtpVerificationMinOrderByAggregateInput
+    _sum?: OtpVerificationSumOrderByAggregateInput
+  }
+
+  export type OtpVerificationScalarWhereWithAggregatesInput = {
+    AND?: OtpVerificationScalarWhereWithAggregatesInput | OtpVerificationScalarWhereWithAggregatesInput[]
+    OR?: OtpVerificationScalarWhereWithAggregatesInput[]
+    NOT?: OtpVerificationScalarWhereWithAggregatesInput | OtpVerificationScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OtpVerification"> | number
+    email?: StringWithAggregatesFilter<"OtpVerification"> | string
+    otp?: StringWithAggregatesFilter<"OtpVerification"> | string
+    purpose?: StringWithAggregatesFilter<"OtpVerification"> | string
+    expiresAt?: DateTimeWithAggregatesFilter<"OtpVerification"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"OtpVerification"> | Date | string
   }
 
   export type DonationWhereInput = {
@@ -17876,6 +18982,7 @@ export namespace Prisma {
     password: string
     phone?: string
     registeredAt?: Date | string
+    isEmailVerified?: boolean
   }
 
   export type UserUncheckedCreateInput = {
@@ -17885,6 +18992,7 @@ export namespace Prisma {
     password: string
     phone?: string
     registeredAt?: Date | string
+    isEmailVerified?: boolean
   }
 
   export type UserUpdateInput = {
@@ -17893,6 +19001,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     registeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UserUncheckedUpdateInput = {
@@ -17902,6 +19011,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     registeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UserCreateManyInput = {
@@ -17911,6 +19021,7 @@ export namespace Prisma {
     password: string
     phone?: string
     registeredAt?: Date | string
+    isEmailVerified?: boolean
   }
 
   export type UserUpdateManyMutationInput = {
@@ -17919,6 +19030,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     registeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -17928,6 +19040,67 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     registeredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type OtpVerificationCreateInput = {
+    email: string
+    otp: string
+    purpose: string
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OtpVerificationUncheckedCreateInput = {
+    id?: number
+    email: string
+    otp: string
+    purpose: string
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OtpVerificationUpdateInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    otp?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OtpVerificationUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    otp?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OtpVerificationCreateManyInput = {
+    id?: number
+    email: string
+    otp: string
+    purpose: string
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type OtpVerificationUpdateManyMutationInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    otp?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OtpVerificationUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    otp?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DonationCreateInput = {
@@ -19045,6 +20218,11 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -19052,6 +20230,7 @@ export namespace Prisma {
     password?: SortOrder
     phone?: SortOrder
     registeredAt?: SortOrder
+    isEmailVerified?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -19065,6 +20244,7 @@ export namespace Prisma {
     password?: SortOrder
     phone?: SortOrder
     registeredAt?: SortOrder
+    isEmailVerified?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -19074,6 +20254,7 @@ export namespace Prisma {
     password?: SortOrder
     phone?: SortOrder
     registeredAt?: SortOrder
+    isEmailVerified?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -19126,6 +20307,49 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type OtpVerificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    otp?: SortOrder
+    purpose?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OtpVerificationAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type OtpVerificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    otp?: SortOrder
+    purpose?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OtpVerificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    otp?: SortOrder
+    purpose?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OtpVerificationSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -19851,6 +21075,10 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -19901,6 +21129,11 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -19961,6 +21194,14 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -19986,6 +21227,10 @@ export namespace Prisma {
      * @deprecated Use UserDefaultArgs instead
      */
     export type UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use OtpVerificationDefaultArgs instead
+     */
+    export type OtpVerificationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OtpVerificationDefaultArgs<ExtArgs>
     /**
      * @deprecated Use DonationDefaultArgs instead
      */

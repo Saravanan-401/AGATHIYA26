@@ -10,8 +10,7 @@ const http = axios.create({
 http.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    const errorMsg = error.response?.data?.error || error.message || 'API request failed';
-    return Promise.reject(new Error(errorMsg));
+    return Promise.reject(error);
   }
 );
 

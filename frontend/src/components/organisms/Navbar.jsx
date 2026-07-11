@@ -11,9 +11,8 @@ import styles from './Navbar.module.css';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileCausesOpen, setMobileCausesOpen] = useState(false);
-  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [causesList, setCausesList] = useState(causes);
-  const { currentUser, logout } = useAuth();
+  const { currentUser, logout, isAuthModalOpen, openAuthModal, closeAuthModal } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -35,7 +34,7 @@ export default function Navbar() {
       <div className={styles.container}>
         <div className={styles.leftSection}>
           <Link href="/" className={styles.logo}>
-            Agathiya <span className={styles.logoDot}>Foundation</span>
+            <img src="/Agathiya-07.png" alt="Agathiya Foundation Logo" className={styles.logoImg} />
           </Link>
         </div>
 
@@ -106,11 +105,11 @@ export default function Navbar() {
               </button>
             </div>
           ) : (
-            <button className={styles.loginBtn} onClick={() => setIsAuthOpen(true)}>Sign In</button>
+            <button className={styles.loginBtn} onClick={() => openAuthModal()}>Sign In</button>
           )}
-          <Link href="/#give-monthly" className={styles.ctaBtn}>
+          <a href="/#give-monthly" className={styles.ctaBtn}>
             Donate Monthly
-          </Link>
+          </a>
         </div>
 
         <button 
@@ -204,7 +203,7 @@ export default function Navbar() {
               className={styles.loginBtn} 
               style={{ textAlign: 'left', padding: '8px 0' }}
               onClick={() => {
-                setIsAuthOpen(true);
+                openAuthModal();
                 setIsOpen(false);
               }}
             >
@@ -217,7 +216,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+      <AuthModal isOpen={isAuthModalOpen} onClose={closeAuthModal} />
     </nav>
   );
 }

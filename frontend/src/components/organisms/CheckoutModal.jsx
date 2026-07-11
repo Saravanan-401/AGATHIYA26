@@ -12,7 +12,7 @@ import { useAuth } from '@/context/AuthContext';
 export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaignId, defaultAmount }) {
   const router = useRouter();
   const { isLoaded, error: scriptError } = useRazorpay();
-  const { currentUser, addDonation } = useAuth();
+  const { currentUser, addDonation, openAuthModal } = useAuth();
 
   const [amount, setAmount] = useState(defaultAmount ? defaultAmount.toString() : '1000');
 
@@ -57,6 +57,15 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
     e.preventDefault();
     setValidationError('');
 
+    if (!currentUser) {
+      setValidationError('Please sign in or create an account to proceed with your donation.');
+      setTimeout(() => {
+        onClose(); // Close checkout modal
+        openAuthModal(); // Open login modal
+      }, 1500);
+      return;
+    }
+
     const parsedAmount = parseFloat(amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
       setValidationError('Please enter a valid donation amount.');
@@ -92,7 +101,7 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
 
     try {
       // Step 1: Call API to create order ID
-      const orderResponse = await fetch('/api/razorpay', {
+      const orderResponse = await fetch('http://localhost:5000/api/payment/order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -101,6 +110,7 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
           amount: parsedAmount,
           currency: 'INR',
           campaignId: campaignId,
+          campaignTitle: campaignTitle,
         }),
       });
 
@@ -110,31 +120,9 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
         throw new Error(orderData.error || 'Failed to create Razorpay order');
       }
 
-      // Step 2: If mock order is returned, simulate successful transaction
-      if (orderData.isMock) {
-        setLoading(true);
-        setTimeout(() => {
-          const mockPaymentId = `pay_mock_${Math.random().toString(36).substring(2, 15)}`;
-          const mockOrderId = orderData.id;
-          
-          addDonation({
-            payment_id: mockPaymentId,
-            order_id: mockOrderId,
-            amount: Number(amount),
-            campaignTitle: campaignTitle,
-            campaignId: campaignId
-          });
-          
-          router.push(`/success?payment_id=${mockPaymentId}&order_id=${mockOrderId}`);
-          setLoading(false);
-          onClose();
-        }, 1500);
-        return;
-      }
-
       // Step 2: Open Razorpay checkout modal
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_placeholder_id',
+        key: orderData.key_id, // Safely provided by backend
         amount: orderData.amount,
         currency: orderData.currency,
         name: 'Agathiya Foundation',
@@ -154,7 +142,7 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
             setLoading(true);
             
             // Step 3: Verify payment signature on backend
-            const verifyResponse = await fetch('/api/verify', {
+            const verifyResponse = await fetch('http://localhost:5000/api/payment/verify', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -163,20 +151,19 @@ export default function CheckoutModal({ isOpen, onClose, campaignTitle, campaign
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
+                donationData: {
+                  amount: parsedAmount,
+                  email: email,
+                  name: name,
+                  campaignId: campaignId,
+                  campaignTitle: campaignTitle
+                }
               }),
             });
 
             const verifyData = await verifyResponse.json();
 
-            if (verifyResponse.ok && verifyData.signatureIsValid) {
-              // Save donation in user profile if logged in
-              addDonation({
-                payment_id: response.razorpay_payment_id,
-                order_id: response.razorpay_order_id,
-                amount: amount,
-                campaignTitle: campaignTitle,
-                campaignId: campaignId
-              });
+            if (verifyResponse.ok && verifyData.success) {
               // Redirect to success page
               router.push(`/success?payment_id=${response.razorpay_payment_id}&order_id=${response.razorpay_order_id}`);
             } else {

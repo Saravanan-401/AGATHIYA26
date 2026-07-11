@@ -18,6 +18,7 @@ export default function FinancialDashboard({ showToast }) {
     receipts80G: 0,
     receiptsCSR: 0
   });
+  const [donations, setDonations] = useState([]);
 
   const fetchStats = async () => {
     try {
@@ -27,9 +28,15 @@ export default function FinancialDashboard({ showToast }) {
         const data = await res.json();
         setStats(data);
       }
+      
+      const donRes = await fetch(`${API_BASE_URL}/payment/donations`);
+      if (donRes.ok) {
+        const donData = await donRes.json();
+        setDonations(donData);
+      }
     } catch (e) {
       console.error(e);
-      showToast('Error loading financial logs.', true);
+      showToast('Error loading financial data.', true);
     } finally {
       setLoading(false);
     }
@@ -178,6 +185,44 @@ export default function FinancialDashboard({ showToast }) {
               <input type="number" value={stats.receiptsCSR} onChange={e => handleFieldChange('receiptsCSR', e.target.value)} />
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Donations List */}
+      <div className="cms-card" style={{ marginTop: '30px' }}>
+        <div className="cms-card-header">
+          <span className="cms-card-title">Recent Donations (Razorpay)</span>
+        </div>
+        <div className="cms-card-body" style={{ display: 'block', padding: '0' }}>
+          {donations.length === 0 ? (
+            <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-gray)' }}>No donations found.</div>
+          ) : (
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-gray)' }}>
+                  <th style={{ padding: '12px' }}>Date</th>
+                  <th style={{ padding: '12px' }}>Donor</th>
+                  <th style={{ padding: '12px' }}>Amount</th>
+                  <th style={{ padding: '12px' }}>Campaign</th>
+                  <th style={{ padding: '12px' }}>Payment ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {donations.map((don) => (
+                  <tr key={don.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                    <td style={{ padding: '12px' }}>{new Date(don.date).toLocaleDateString()}</td>
+                    <td style={{ padding: '12px' }}>
+                      <div style={{ fontWeight: 600 }}>{don.donorName}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-gray)' }}>{don.email}</div>
+                    </td>
+                    <td style={{ padding: '12px', fontWeight: 700, color: 'var(--secondary)' }}>₹{don.amount}</td>
+                    <td style={{ padding: '12px' }}>{don.campaignTitle}</td>
+                    <td style={{ padding: '12px', fontFamily: 'monospace' }}>{don.payment_id}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
       </div>
     </div>

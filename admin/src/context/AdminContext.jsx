@@ -5,6 +5,7 @@ import { volunteerApi } from '../services/volunteerApi';
 import { beneficiaryApi } from '../services/beneficiaryApi';
 import { financialApi } from '../services/financialApi';
 import { trafficApi } from '../services/trafficApi';
+import http from '../services/api';
 
 const AdminContext = createContext();
 
@@ -92,14 +93,13 @@ export function AdminProvider({ children }) {
     } catch (error) {
       console.error('Failed to connect to backend Express API:', error);
       setIsConnected(false);
-      setConnectionText('Disconnected (localhost:5000)');
+      setConnectionText(`Disconnected (${API_BASE_URL})`);
       showToastAlert('Failed to load data from server. Verify Express server is running on port 5000.', true);
     }
   };
 
   const httpGetAnalytics = async () => {
     // Helper Axios wrapper for fetching raw analytics
-    const http = require('../services/api').default;
     return await http.get('/analytics');
   };
 
